@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Mail, MessageSquare, ArrowRight, X } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data';
-import { ApexXIcon } from './Logo';
 
 interface FloatingContactBarProps {
   onOpenConsultation: () => void;
@@ -49,14 +48,6 @@ export default function FloatingContactBar({ onOpenConsultation }: FloatingConta
             whileHover={{ y: -2 }}
             className="bg-white/95 backdrop-blur-md text-slate-900 p-2 sm:p-2.5 rounded-full shadow-2xl border border-slate-200 flex items-center gap-2 ring-1 ring-slate-200/50"
           >
-            {/* Mini Apex X Brand Mark */}
-            <div className="hidden sm:flex items-center pl-2 pr-1 gap-1.5 border-r border-slate-200">
-              <div className="w-5 h-5 rounded-md bg-slate-100 border border-slate-200 flex items-center justify-center p-0.5">
-                <ApexXIcon size={16} />
-              </div>
-              <span className="text-[11px] font-display font-bold tracking-tight text-slate-900">Apex Tech</span>
-            </div>
-
             {/* Phone Click */}
             <motion.a
               whileHover={{ scale: 1.1 }}

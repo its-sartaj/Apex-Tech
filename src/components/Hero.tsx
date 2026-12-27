@@ -1,4 +1,4 @@
-import { ArrowRight, Phone, Mail, CheckCircle2, ShieldCheck, Sparkles, MessageCircle, Zap, Star } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Star } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data';
 import Logo from './Logo';
 
@@ -78,48 +78,6 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
             >
               Apex Tech designs and builds high-performing websites, modern UI/UX design systems, and organic search visibility for ambitious brands ready to reach further — backed by direct communication, clean code, and zero agency fluff.
             </p>
-
-            {/* Direct Contact Bar Highlight Card */}
-            <div
-              className="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-md max-w-xl relative overflow-hidden group"
-            >
-              {/* Subtle card edge glow */}
-              <div className="absolute top-0 left-0 w-32 h-1 bg-gradient-to-r from-[#714B67] to-[#017E84] opacity-80 group-hover:w-full transition-all duration-700" />
-
-              <div className="text-[11px] font-bold uppercase tracking-widest text-slate-600 mb-2.5 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#017E84]" />
-                <span>Direct Contact Line • Zero Middleware</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={`tel:${COMPANY_DETAILS.phoneTel}`}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#714B67]/10 border border-[#714B67]/30 text-[#714B67] font-bold text-sm hover:bg-[#714B67] hover:text-white transition-all shadow-sm hover:scale-[1.03] active:scale-[0.97]"
-                >
-                  <Phone className="w-4 h-4 text-[#017E84]" />
-                  <span className="font-mono tracking-tight">Call: {COMPANY_DETAILS.phone}</span>
-                </a>
-
-                {/* Email link with high contrast #005f63 (5.8:1 ratio) */}
-                <a
-                  href={`mailto:${COMPANY_DETAILS.email}`}
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#017E84]/10 border border-[#017E84]/30 text-[#005f63] font-semibold text-sm hover:bg-[#017E84] hover:text-white transition-all hover:scale-[1.03] active:scale-[0.97]"
-                >
-                  <Mail className="w-4 h-4 text-[#005f63]" />
-                  <span>{COMPANY_DETAILS.email}</span>
-                </a>
-
-                <a
-                  href={COMPANY_DETAILS.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs hover:bg-emerald-600 hover:text-white transition-all hover:scale-[1.03] active:scale-[0.97]"
-                  title="WhatsApp Chat"
-                >
-                  <MessageCircle className="w-4 h-4 text-emerald-600" />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
-            </div>
 
             {/* CTA Action Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
