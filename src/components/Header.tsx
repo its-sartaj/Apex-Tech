@@ -1,15 +1,25 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Phone, Mail, Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data';
-import { PageRoute, NAV_ITEMS, getRouteHref } from '../router';
 import Logo from './Logo';
 
 interface HeaderProps {
-  currentRoute: PageRoute;
   onOpenConsultation: () => void;
 }
 
-export default function Header({ currentRoute, onOpenConsultation }: HeaderProps) {
+const NAV_ITEMS = [
+  { label: 'Home', to: '/' },
+  { label: 'Services', to: '/services' },
+  { label: 'Process', to: '/process' },
+  { label: 'Work', to: '/work' },
+  { label: 'Reviews', to: '/reviews' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'Contact', to: '/contact' },
+];
+
+export default function Header({ onOpenConsultation }: HeaderProps) {
+  const { pathname } = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -20,6 +30,11 @@ export default function Header({ currentRoute, onOpenConsultation }: HeaderProps
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isNavActive = (to: string) => {
+    if (to === '/') return pathname === '/';
+    return pathname === to || pathname.startsWith(`${to}/`);
+  };
 
   return (
     <header
@@ -33,22 +48,22 @@ export default function Header({ currentRoute, onOpenConsultation }: HeaderProps
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
-          <a
-            href={getRouteHref('/')}
+          <Link
+            to="/"
             id="brand-logo"
             className="focus:outline-none inline-flex items-center shrink-0"
           >
             <Logo size="md" />
-          </a>
+          </Link>
 
           {/* Desktop Nav Links */}
           <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-[14px] xl:text-[15px] font-semibold text-slate-700">
             {NAV_ITEMS.map((item) => {
-              const isActive = currentRoute === item.route;
+              const isActive = isNavActive(item.to);
               return (
-                <a
-                  key={item.route}
-                  href={item.href}
+                <Link
+                  key={item.to}
+                  to={item.to}
                   aria-current={isActive ? 'page' : undefined}
                   className={`whitespace-nowrap transition-all py-1 relative group ${
                     isActive
@@ -62,7 +77,7 @@ export default function Header({ currentRoute, onOpenConsultation }: HeaderProps
                       isActive ? 'w-full' : 'w-0 group-hover:w-full'
                     }`}
                   />
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -125,7 +140,7 @@ export default function Header({ currentRoute, onOpenConsultation }: HeaderProps
         </div>
       </div>
 
-      {/* Mobile Drawer with pure CSS transition */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div
           id="mobile-navigation-menu"
@@ -139,11 +154,11 @@ export default function Header({ currentRoute, onOpenConsultation }: HeaderProps
 
           <div className="flex flex-col space-y-2 font-semibold text-slate-700 text-base">
             {NAV_ITEMS.map((item) => {
-              const isActive = currentRoute === item.route;
+              const isActive = isNavActive(item.to);
               return (
-                <a
-                  key={item.route}
-                  href={item.href}
+                <Link
+                  key={item.to}
+                  to={item.to}
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`py-2 px-3 rounded-xl transition-colors ${
@@ -153,7 +168,7 @@ export default function Header({ currentRoute, onOpenConsultation }: HeaderProps
                   }`}
                 >
                   {item.label}
-                </a>
+                </Link>
               );
             })}
           </div>

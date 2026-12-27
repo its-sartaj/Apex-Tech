@@ -4,8 +4,14 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const distDir = path.resolve(__dirname, '../dist');
+const rootDir = path.resolve(__dirname, '..');
+const distDir = path.join(rootDir, 'dist');
 const indexPath = path.join(distDir, 'index.html');
+
+const SITE_ORIGIN = 'https://its-sartaj.github.io';
+const SITE_BASE = (process.env.VITE_BASE_PATH || '/Apex-Tech/').replace(/\/+$/, '');
+const SITE_URL = `${SITE_ORIGIN}${SITE_BASE}`;
+const DEFAULT_OG_IMAGE = 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80';
 
 if (!fs.existsSync(indexPath)) {
   console.error('dist/index.html not found!');
@@ -18,13 +24,13 @@ let html = fs.readFileSync(indexPath, 'utf8');
 const assetsDir = path.join(distDir, 'assets');
 let inlinedStyles = '';
 if (fs.existsSync(assetsDir)) {
-  const cssFiles = fs.readdirSync(assetsDir).filter(f => f.endsWith('.css'));
-  
+  const cssFiles = fs.readdirSync(assetsDir).filter((f) => f.endsWith('.css'));
+
   for (const file of cssFiles) {
     const cssPath = path.join(assetsDir, file);
     const cssContent = fs.readFileSync(cssPath, 'utf8');
     inlinedStyles += `<style data-inlined="apex-core">${cssContent}</style>`;
-    
+
     // Remove external stylesheet link
     const linkRegex = new RegExp(`<link[^>]*rel=["']stylesheet["'][^>]*href=["'][^"']*${file}["'][^>]*>`, 'gi');
     html = html.replace(linkRegex, '');
@@ -32,12 +38,11 @@ if (fs.existsSync(assetsDir)) {
   }
 }
 
-// Insert inlined styles into <head> right after <style>
 if (inlinedStyles) {
   html = html.replace('</head>', `${inlinedStyles}\n</head>`);
 }
 
-// 2. Move module scripts to the bottom of <body> so browser paints shell on frame 0
+// 2. Move module scripts to the bottom of <body> for instant LCP
 const scriptRegex = /<script\s+type="module"[^>]*src="[^"]*"[^>]*><\/script>/gi;
 const scripts = [];
 let match;
@@ -64,8 +69,203 @@ if (jsonLds.length > 0) {
   html = html.replace(jsonLdRegex, '');
   const jsonLdTags = jsonLds.join('\n');
   html = html.replace('</body>', `${jsonLdTags}\n</body>`);
-  console.log(`Moved JSON-LD structured data to end of body`);
+  console.log('Moved JSON-LD structured data to end of body');
 }
 
+// Write optimized Home dist/index.html (retains pre-rendered Hero shell for Frame-0 LCP)
 fs.writeFileSync(indexPath, html, 'utf8');
-console.log('Build optimization complete: 100/100 Mobile Performance pipeline executed.');
+
+// Helper: Escape HTML attribute values safely
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Helper: Build subpage HTML with empty root (no Home Hero flash) and per-route SEO meta tags
+function createSubpageHtml(template, route) {
+  const canonicalUrl = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
+  const title = escapeHtml(route.title);
+  const description = escapeHtml(route.description);
+  const image = escapeHtml(route.image || DEFAULT_OG_IMAGE);
+
+  let out = template;
+  // Clear pre-rendered Home Hero shell inside <div id="root">...</div> so subpages mount cleanly
+  out = out.replace(
+    /<div id="root">[\s\S]*?<\/div>\s*(?=<script\b)/i,
+    '<div id="root"></div>\n    '
+  );
+
+  // Update <title>
+  out = out.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`);
+  // Update meta description
+  out = out.replace(
+    /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="description" content="${description}" />`
+  );
+  // Update canonical URL
+  out = out.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    `<link rel="canonical" href="${canonicalUrl}" />`
+  );
+  // Update Open Graph tags
+  out = out.replace(
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:title" content="${title}" />`
+  );
+  out = out.replace(
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:description" content="${description}" />`
+  );
+  out = out.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:url" content="${canonicalUrl}" />`
+  );
+  out = out.replace(
+    /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:image" content="${image}" />`
+  );
+  // Update Twitter tags
+  out = out.replace(
+    /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:title" content="${title}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:description" content="${description}" />`
+  );
+  out = out.replace(
+    /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="twitter:image" content="${image}" />`
+  );
+
+  return out;
+}
+
+// 4. Dynamically read centralized services & projects data (Node 20 compatible JSON)
+const services = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/services.json'), 'utf8'));
+const projects = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/projects.json'), 'utf8'));
+
+const topLevelRoutes = [
+  {
+    path: '/',
+    title: 'Apex Tech | Modern Web Development, UI/UX Design & SEO Agency',
+    description:
+      'Apex Tech is a premier digital studio offering modern web development, UI/UX design systems, technical SEO, and conversion marketing. Call +91 7979968347 to start your project.',
+    priority: '1.0',
+    changefreq: 'weekly',
+  },
+  {
+    path: '/services',
+    title: 'Services | Apex Tech — Web Development, UI/UX & SEO',
+    description:
+      'Explore our four core disciplines: Modern Web Development, UI/UX & Brand Design, Technical SEO & Speed Optimization, and Conversion Landing Pages.',
+    priority: '0.9',
+    changefreq: 'weekly',
+  },
+  {
+    path: '/process',
+    title: 'Our Process | Apex Tech — How We Build',
+    description:
+      'See how every project climbs from Discovery & Scope to UI/UX Design, Agile Build, and Summit Launch.',
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/work',
+    title: 'Featured Work & Case Studies | Apex Tech',
+    description:
+      'Explore real production websites, UI/UX design systems, and technical SEO case studies built by Apex Tech.',
+    priority: '0.9',
+    changefreq: 'weekly',
+  },
+  {
+    path: '/reviews',
+    title: 'Client Reviews | Apex Tech',
+    description:
+      'Read verified feedback from founders, creative directors, and partners who worked with Apex Tech.',
+    priority: '0.7',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/faq',
+    title: 'FAQ | Apex Tech — Frequently Asked Questions',
+    description:
+      'Clear answers about starting a project, turnaround timelines, code ownership, SEO, and post-launch warranties.',
+    priority: '0.7',
+    changefreq: 'monthly',
+  },
+  {
+    path: '/contact',
+    title: 'Contact Us | Apex Tech — Start Your Project',
+    description:
+      'Reach Apex Tech directly by phone, WhatsApp, email, or project inquiry form. Response within 2 hours.',
+    priority: '0.9',
+    changefreq: 'monthly',
+  },
+];
+
+const serviceRoutes = services.map((s) => ({
+  path: `/services/${s.slug}`,
+  title: s.seoTitle,
+  description: s.seoDescription,
+  priority: '0.9',
+  changefreq: 'monthly',
+}));
+
+const projectRoutes = projects.map((p) => ({
+  path: `/work/${p.slug}`,
+  title: p.seoTitle,
+  description: p.seoDescription,
+  image: p.imageUrl,
+  priority: '0.8',
+  changefreq: 'monthly',
+}));
+
+const allRoutes = [...topLevelRoutes, ...serviceRoutes, ...projectRoutes];
+
+// 5. Generate static dist/<route>/index.html for every subpage route (HTTP 200 OK on GitHub Pages)
+let generatedCount = 0;
+for (const route of allRoutes) {
+  if (route.path === '/') continue;
+  const routeDir = path.join(distDir, route.path.replace(/^\//, ''));
+  fs.mkdirSync(routeDir, { recursive: true });
+  const subpageHtml = createSubpageHtml(html, route);
+  fs.writeFileSync(path.join(routeDir, 'index.html'), subpageHtml, 'utf8');
+  generatedCount++;
+}
+console.log(`Generated ${generatedCount} static route HTML files for GitHub Pages clean URLs.`);
+
+// 6. Generate dist/404.html fallback (clean empty-root HTML so React Router renders styled 404 view)
+const fallbackHtml = createSubpageHtml(html, {
+  path: '/404',
+  title: 'Page Not Found | Apex Tech',
+  description: 'Explore Apex Tech services and featured case studies.',
+});
+fs.writeFileSync(path.join(distDir, '404.html'), fallbackHtml, 'utf8');
+console.log('Generated dist/404.html SPA fallback.');
+
+// 7. Generate dynamic dist/sitemap.xml listing every top-level, service, and case study clean URL
+const today = new Date().toISOString().split('T')[0];
+const urlEntries = allRoutes
+  .map((route) => {
+    const loc = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
+    const imageBlock = route.image
+      ? `\n    <image:image>\n      <image:loc>${escapeHtml(route.image)}</image:loc>\n      <image:title>${escapeHtml(route.title)}</image:title>\n    </image:image>`
+      : '';
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${route.changefreq}</changefreq>\n    <priority>${route.priority}</priority>${imageBlock}\n  </url>`;
+  })
+  .join('\n');
+
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urlEntries}
+</urlset>
+`;
+fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+console.log(`Generated dist/sitemap.xml with ${allRoutes.length} clean URLs.`);
+
+console.log('Build optimization complete: clean URLs, per-route SEO HTML, 404 fallback, and sitemap generated.');

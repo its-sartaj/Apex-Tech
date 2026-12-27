@@ -1,13 +1,10 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Compass, Palette, Code, Flag, CheckCircle, ArrowRight, Shield } from 'lucide-react';
 import { PROCESS_STAGES, COMPANY_DETAILS } from '../data';
 
-interface ProcessProps {
-  onOpenConsultation: () => void;
-}
-
-export default function Process({ onOpenConsultation }: ProcessProps) {
+export default function Process() {
   const [activeStage, setActiveStage] = useState(0);
 
   const getStageIcon = (idx: number) => {
@@ -189,13 +186,13 @@ export default function Process({ onOpenConsultation }: ProcessProps) {
               <div className="text-xs text-slate-500">
                 Have a hard deadline? We offer expedited sprint lanes.
               </div>
-              <button
-                onClick={() => onOpenConsultation()}
-                className="px-6 py-3 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold transition-colors flex items-center gap-2 shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer"
+              <Link
+                to="/contact"
+                className="px-6 py-3 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold transition-colors inline-flex items-center gap-2 shadow-[0_2px_10px_rgba(113,75,103,0.3)]"
               >
                 <span>Schedule Ascent Discovery</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+              </Link>
             </div>
           </motion.div>
         </div>

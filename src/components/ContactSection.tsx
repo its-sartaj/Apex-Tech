@@ -1,7 +1,8 @@
 import { useState, useEffect, FormEvent } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Mail, MessageSquare, Send, CheckCircle2, Copy, Check, Clock, Sparkles, AlertCircle } from 'lucide-react';
-import { COMPANY_DETAILS, SERVICES } from '../data';
+import { COMPANY_DETAILS, SERVICES, getServiceBySlug } from '../data';
 import { saveInquiry } from '../utils/inquiries';
 
 interface ContactSectionProps {
@@ -16,20 +17,27 @@ interface FormErrors {
 }
 
 export default function ContactSection({ preselectedService }: ContactSectionProps) {
+  const [searchParams] = useSearchParams();
+  const serviceParam = searchParams.get('service');
+  const matchedParamService = getServiceBySlug(serviceParam ?? undefined)?.title;
+
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [service, setService] = useState(
-    typeof preselectedService === 'string' && preselectedService.trim()
-      ? preselectedService.trim()
-      : SERVICES[0].title
+    matchedParamService ||
+      (typeof preselectedService === 'string' && preselectedService.trim()
+        ? preselectedService.trim()
+        : SERVICES[0].title)
   );
 
   useEffect(() => {
-    if (typeof preselectedService === 'string' && preselectedService.trim()) {
+    if (matchedParamService) {
+      setService(matchedParamService);
+    } else if (typeof preselectedService === 'string' && preselectedService.trim()) {
       setService(preselectedService.trim());
     }
-  }, [preselectedService]);
+  }, [matchedParamService, preselectedService]);
   const [projectScope, setProjectScope] = useState('Full Platform Build');
   const [message, setMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);

@@ -1,6 +1,9 @@
 export interface ServiceItem {
   id: string;
+  slug: string;
   title: string;
+  seoTitle: string;
+  seoDescription: string;
   shortDesc: string;
   longDesc: string;
   iconName: string;
@@ -9,15 +12,21 @@ export interface ServiceItem {
   deliverables: string[];
   timeline: string;
   popularFor: string;
+  relatedProjectSlugs: string[];
 }
 
 export interface CaseStudy {
   id: string;
+  slug: string;
   title: string;
   client: string;
   category: 'web' | 'uiux' | 'seo' | 'marketing';
+  seoTitle: string;
+  seoDescription: string;
   summary: string;
   fullDescription: string;
+  challenge: string;
+  approach: string;
   imageUrl: string;
   galleryImages?: string[];
   impactMetrics: {
@@ -56,7 +65,6 @@ export interface FAQItem {
   category: string;
 }
 
-
 export interface Inquiry {
   id: string;
   type: 'contact_form' | 'consultation_modal';
@@ -69,4 +77,3 @@ export interface Inquiry {
   createdAt: string;
   status: 'new' | 'contacted' | 'closed';
 }
-

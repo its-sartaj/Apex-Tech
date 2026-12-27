@@ -1,14 +1,11 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronDown, HelpCircle, Phone, MessageSquare, Mail, Search, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { FAQS, COMPANY_DETAILS } from '../data';
 import { FAQItem } from '../types';
 
-interface FAQProps {
-  onOpenConsultation?: () => void;
-}
-
-export default function FAQ({ onOpenConsultation }: FAQProps) {
+export default function FAQ() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [openIndices, setOpenIndices] = useState<number[]>([0, 1]); // Open first two by default
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -259,16 +256,14 @@ export default function FAQ({ onOpenConsultation }: FAQProps) {
               </div>
             </div>
 
-            {onOpenConsultation && (
-              <button
-                id="faq-book-call-btn"
-                onClick={() => onOpenConsultation()}
-                className="w-full py-3 rounded-xl bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer"
-              >
-                <span>Book 20-Min Discovery Call</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
+            <Link
+              id="faq-book-call-btn"
+              to="/contact"
+              className="w-full py-3 rounded-xl bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-[0_2px_10px_rgba(113,75,103,0.3)]"
+            >
+              <span>Book 20-Min Discovery Call</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </motion.div>
         </div>
       </div>

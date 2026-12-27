@@ -1,12 +1,9 @@
+import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, ShieldCheck, Zap, Star } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data';
 import Logo from './Logo';
 
-interface HeroProps {
-  onOpenConsultation: () => void;
-}
-
-export default function Hero({ onOpenConsultation }: HeroProps) {
+export default function Hero() {
   return (
     <section id="hero-section" className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-white overflow-hidden">
       {/* Animated Subtle Ambient Light Canvas (Pure GPU CSS - Zero TBT) */}
@@ -81,29 +78,29 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
 
             {/* CTA Action Buttons */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <button
+              <Link
                 id="hero-primary-cta"
-                onClick={() => onOpenConsultation()}
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white text-base font-bold transition-all shadow-[0_4px_16px_rgba(113,75,103,0.35)] relative overflow-hidden group hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
+                to="/contact"
+                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white text-base font-bold transition-all shadow-[0_4px_16px_rgba(113,75,103,0.35)] relative overflow-hidden group hover:scale-[1.03] active:scale-[0.97]"
               >
                 <span className="relative z-10">Start a project</span>
                 <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </Link>
 
-              <a
-                href="#/work"
+              <Link
+                to="/work"
                 className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white border border-slate-200 hover:border-[#714B67] text-slate-800 hover:text-[#714B67] text-base font-semibold transition-all shadow-sm hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Explore Featured Work</span>
-              </a>
+              </Link>
 
-              <a
-                href="#/services"
+              <Link
+                to="/services"
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-slate-600 hover:text-[#714B67] hover:translate-x-1 transition-all"
               >
                 <span>Our capabilities</span>
                 <span aria-hidden="true">→</span>
-              </a>
+              </Link>
             </div>
 
             {/* Trust Highlights Checkmarks */}

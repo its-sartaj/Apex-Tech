@@ -33,7 +33,7 @@ export function ApexAnimatedMark({
         className="rounded-full overflow-hidden shadow-lg"
       >
         <img
-          src="./logo.jpg"
+          src={`${import.meta.env.BASE_URL}logo.jpg`}
           alt="Apex Tech"
           width={size}
           height={size}
