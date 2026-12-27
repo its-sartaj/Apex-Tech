@@ -22,9 +22,9 @@ export function ApexAnimatedMark({
       style={{ width: size, height: size }}
       className={`relative inline-flex items-center justify-center select-none group/mark hover:scale-105 active:scale-95 transition-transform duration-200 ${className}`}
     >
-      {/* Ambient Breathing Aura (Pure CSS) */}
+      {/* Ambient Breathing Aura (Static on mobile, animated on desktop) */}
       <div
-        className="absolute -inset-1 bg-gradient-to-tr from-[#2196F3]/40 via-[#00BCD4]/30 to-[#4FC3F7]/20 rounded-full blur-md pointer-events-none -z-10 group-hover/mark:scale-125 group-hover/mark:opacity-80 transition-all duration-300 animate-pulse"
+        className="hidden sm:block absolute -inset-1 bg-gradient-to-tr from-[#2196F3]/40 via-[#00BCD4]/30 to-[#4FC3F7]/20 rounded-full blur-md pointer-events-none -z-10 group-hover/mark:scale-125 group-hover/mark:opacity-80 transition-all duration-300 md:animate-pulse"
       />
 
       {/* Logo Image — scaled up to crop out light background edges */}
@@ -143,11 +143,11 @@ export default function Logo({
             Tech
           </span>
 
-          {/* Animated Pulsing Status Beacon (Pure CSS) */}
+          {/* Animated Pulsing Status Beacon (Static on mobile to save repaints) */}
           <span
             className={`${current.dot} rounded-full ${
               isDark ? 'bg-[#2DD4BF] shadow-[0_0_8px_rgba(45,212,191,0.5)]' : 'bg-[#017E84] shadow-[0_0_8px_rgba(1,126,132,0.4)]'
-            } ml-0.5 animate-pulse`}
+            } ml-0.5 md:animate-pulse`}
           />
         </div>
 

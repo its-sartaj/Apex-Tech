@@ -1,5 +1,6 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'motion/react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import HomeOverview from './components/HomeOverview';
@@ -71,7 +72,7 @@ function ScrollAndMetaManager() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    window.scrollTo(0, 0);
 
     const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
     const meta = ROUTE_SEO[normalizedPath];
@@ -101,6 +102,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-[#714B67] selection:text-white">
       <ScrollAndMetaManager />
 
@@ -247,5 +249,6 @@ export default function App() {
         </Suspense>
       )}
     </div>
+    </MotionConfig>
   );
 }

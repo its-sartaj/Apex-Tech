@@ -6,16 +6,16 @@ import Logo from './Logo';
 export default function Hero() {
   return (
     <section id="hero-section" className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-white overflow-hidden">
-      {/* Animated Subtle Ambient Light Canvas (Pure GPU CSS - Zero TBT) */}
+      {/* Subtle Ambient Light Canvas (Static soft glow on mobile, animated on desktop for 60fps mobile scroll) */}
       <div
-        className="absolute -top-24 right-0 w-[700px] h-[700px] bg-gradient-to-br from-[#714B67]/10 via-[#017E84]/10 to-transparent rounded-full blur-[120px] pointer-events-none -z-10 animate-ambient-1"
+        className="absolute -top-24 right-0 w-[340px] h-[340px] md:w-[700px] md:h-[700px] bg-gradient-to-br from-[#714B67]/10 via-[#017E84]/10 to-transparent rounded-full blur-[48px] md:blur-[110px] pointer-events-none -z-10 opacity-40 md:opacity-100 md:animate-ambient-1"
       />
       <div
-        className="absolute top-48 -left-20 w-[550px] h-[550px] bg-gradient-to-tr from-[#714B67]/10 via-[#017E84]/5 to-transparent rounded-full blur-[100px] pointer-events-none -z-10 animate-ambient-2"
+        className="absolute top-48 -left-20 w-[280px] h-[280px] md:w-[550px] md:h-[550px] bg-gradient-to-tr from-[#714B67]/10 via-[#017E84]/5 to-transparent rounded-full blur-[40px] md:blur-[96px] pointer-events-none -z-10 opacity-35 md:opacity-100 md:animate-ambient-2"
       />
 
-      {/* Decorative Floating Background Particles (Pure CSS) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none -z-10">
+      {/* Decorative Floating Background Particles (Hidden on small mobile to save GPU) */}
+      <div className="hidden sm:block absolute inset-0 overflow-hidden pointer-events-none -z-10">
         {[...Array(6)].map((_, i) => (
           <div
             key={`hero-particle-${i}`}
@@ -136,7 +136,7 @@ export default function Hero() {
 
             {/* Main Interactive Stage Container */}
             <div
-              className="relative bg-gradient-to-b from-[#11141C] to-[#0d0f16] rounded-3xl p-7 text-white shadow-2xl overflow-hidden border border-white/15 group animate-chip-float"
+              className="relative bg-gradient-to-b from-[#11141C] to-[#0d0f16] rounded-3xl p-6 sm:p-7 text-white shadow-2xl overflow-hidden border border-white/15 group md:animate-chip-float"
             >
               {/* Header inside stage */}
               <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-2">
@@ -184,21 +184,21 @@ export default function Hero() {
 
                   {/* Waypoint 1: Discovery */}
                   <circle cx="160" cy="150" r="6" fill="#017E84" />
-                  <circle cx="160" cy="150" r="12" fill="#017E84" fillOpacity="0.2" className="animate-pulse" />
+                  <circle cx="160" cy="150" r="12" fill="#017E84" fillOpacity="0.2" className="md:animate-pulse" />
                   <text x="135" y="135" fill="#FFFFFF" fontSize="10" fontWeight="bold" fontFamily="sans-serif">
                     Phase 1
                   </text>
 
                   {/* Waypoint 2: Prototype */}
                   <circle cx="220" cy="210" r="6" fill="#017E84" />
-                  <circle cx="220" cy="210" r="12" fill="#017E84" fillOpacity="0.2" className="animate-pulse" />
+                  <circle cx="220" cy="210" r="12" fill="#017E84" fillOpacity="0.2" className="md:animate-pulse" />
                   <text x="232" y="215" fill="#FFFFFF" fontSize="10" fontWeight="bold" fontFamily="sans-serif">
                     Phase 2
                   </text>
 
                   {/* Waypoint 3: Production Engineering */}
                   <circle cx="320" cy="50" r="8" fill="#714B67" />
-                  <circle cx="320" cy="50" r="16" fill="#714B67" fillOpacity="0.3" className="animate-ping" />
+                  <circle cx="320" cy="50" r="16" fill="#714B67" fillOpacity="0.3" className="md:animate-ping" />
                   <text x="290" y="32" fill="#FFFFFF" fontSize="11" fontWeight="bold" fontFamily="sans-serif">
                     Summit / Live
                   </text>

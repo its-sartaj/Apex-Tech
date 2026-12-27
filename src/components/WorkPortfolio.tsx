@@ -126,10 +126,10 @@ export default function WorkPortfolio() {
 
                   {/* Top Badges */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white border border-white/20">
+                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-black/70 md:backdrop-blur-md text-white border border-white/20">
                       {project.category.toUpperCase()}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-black/50 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-[#714B67] group-hover:text-white transition-all">
+                    <div className="w-8 h-8 rounded-full bg-black/65 md:backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-[#714B67] group-hover:text-white transition-all">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>
                   </div>

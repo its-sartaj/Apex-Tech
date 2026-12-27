@@ -103,7 +103,7 @@ export default function AutoSlideGallery({
               goPrev();
             }}
             aria-label="Previous slide"
-            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover/slider:opacity-100 transition-all cursor-pointer"
+            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/65 hover:bg-black/80 md:backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover/slider:opacity-100 transition-all cursor-pointer"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -115,7 +115,7 @@ export default function AutoSlideGallery({
               goNext();
             }}
             aria-label="Next slide"
-            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover/slider:opacity-100 transition-all cursor-pointer"
+            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/65 hover:bg-black/80 md:backdrop-blur-md text-white border border-white/20 flex items-center justify-center opacity-80 sm:opacity-0 sm:group-hover/slider:opacity-100 transition-all cursor-pointer"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
@@ -125,7 +125,7 @@ export default function AutoSlideGallery({
       {/* Subtle Slide Indicator Dots */}
       {showDots && count > 1 && (
         <div
-          className={`absolute left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/40 backdrop-blur-md ${
+          className={`absolute left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-black/55 md:backdrop-blur-md ${
             dotsPosition === 'top-center' ? 'top-4' : 'bottom-4'
           }`}
           role="tablist"

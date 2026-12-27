@@ -2,28 +2,33 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     color-scheme: light;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     max-width: 100vw;
+    -webkit-text-size-adjust: 100%;
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
     background-color: #ffffff;
     color: #0f172a;
     letter-spacing: -0.01em;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     max-width: 100vw;
     margin: 0;
     padding: 0;
+    -webkit-overflow-scrolling: touch;
   }
   #root {
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     max-width: 100vw;
     min-height: 100vh;
+  }
+  a, button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
   h1, h2, h3, h4, h5, h6, .font-display {
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -32,47 +37,44 @@
   }
 }
 
-/* Custom scrollbar matching light palette */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
-}
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #714B67;
+/* Custom scrollbar matching light palette (desktop only so mobile keeps native momentum bar) */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #714B67;
+  }
 }
 
-/* GPU-accelerated off-main-thread animations (zero CPU TBT overhead) */
+/* GPU-accelerated off-main-thread animations */
 @keyframes ambientGlow1 {
   0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.35; }
-  50% { transform: scale(1.2) translate3d(40px, -30px, 0); opacity: 0.6; }
+  50% { transform: scale(1.15) translate3d(32px, -24px, 0); opacity: 0.55; }
 }
 
 @keyframes ambientGlow2 {
   0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.25; }
-  50% { transform: scale(1.25) translate3d(-30px, 40px, 0); opacity: 0.5; }
-}
-
-@keyframes floatParticleY {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.2; }
-  50% { transform: translate3d(0, -25px, 0); opacity: 0.7; }
+  50% { transform: scale(1.18) translate3d(-24px, 32px, 0); opacity: 0.45; }
 }
 
 @keyframes laserSweep1 {
-  0% { left: -10%; opacity: 0; }
+  0% { transform: translate3d(-110%, 0, 0); opacity: 0; }
   20%, 80% { opacity: 1; }
-  100% { left: 110%; opacity: 0; }
+  100% { transform: translate3d(1100%, 0, 0); opacity: 0; }
 }
 
 @keyframes laserSweep2 {
-  0% { right: -10%; opacity: 0; }
+  0% { transform: translate3d(110%, 0, 0); opacity: 0; }
   20%, 80% { opacity: 0.8; }
-  100% { right: 110%; opacity: 0; }
+  100% { transform: translate3d(-1100%, 0, 0); opacity: 0; }
 }
 
 @keyframes floatSubtleChip {
@@ -85,34 +87,37 @@
   50% { transform: translate3d(0, 6px, 0); }
 }
 
-.animate-ambient-1 {
-  animation: ambientGlow1 12s ease-in-out infinite;
-  will-change: transform, opacity;
-}
+/* Run continuous decorative GPU animations only on tablet/desktop for silky 60fps mobile scroll */
+@media (min-width: 768px) {
+  .animate-ambient-1 {
+    animation: ambientGlow1 12s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
 
-.animate-ambient-2 {
-  animation: ambientGlow2 14s ease-in-out infinite;
-  will-change: transform, opacity;
-}
+  .animate-ambient-2 {
+    animation: ambientGlow2 14s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
 
-.animate-laser-1 {
-  animation: laserSweep1 3.6s ease-in-out infinite;
-  will-change: left, opacity;
-}
+  .animate-laser-1 {
+    animation: laserSweep1 3.6s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
 
-.animate-laser-2 {
-  animation: laserSweep2 4.8s ease-in-out infinite 1.8s;
-  will-change: right, opacity;
-}
+  .animate-laser-2 {
+    animation: laserSweep2 4.8s ease-in-out infinite 1.8s;
+    will-change: transform, opacity;
+  }
 
-.animate-chip-float {
-  animation: floatSubtleChip 4.5s ease-in-out infinite;
-  will-change: transform;
-}
+  .animate-chip-float {
+    animation: floatSubtleChip 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
 
-.animate-chip-float-rev {
-  animation: floatSubtleChipRev 5s ease-in-out infinite;
-  will-change: transform;
+  .animate-chip-float-rev {
+    animation: floatSubtleChipRev 5s ease-in-out infinite;
+    will-change: transform;
+  }
 }
 
 /* Off-screen performance optimization: skips layout/paint until scrolled */
@@ -129,15 +134,24 @@
 .animate-draw-line {
   stroke-dasharray: 700;
   stroke-dashoffset: 0;
-  animation: drawLine 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: drawLine 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(-4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, -4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.2s ease-out forwards;
+  animation: fadeIn 0.18s ease-out forwards;
 }
 
+/* Respect OS reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
