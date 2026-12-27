@@ -24,6 +24,7 @@ import {
 } from '../data';
 import NotFound from './NotFound';
 import PageBanner from './PageBanner';
+import AutoSlideGallery from './AutoSlideGallery';
 
 function getServiceIcon(name: string) {
   switch (name) {
@@ -276,17 +277,19 @@ export default function ServiceDetail() {
                   className="bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-[#714B67]/50 hover:shadow-xl transition-all duration-300 flex flex-col group"
                 >
                   <div className="relative h-52 w-full overflow-hidden bg-slate-100">
-                    <img
-                      src={project.imageUrl}
+                    <AutoSlideGallery
+                      images={
+                        project.galleryImages && project.galleryImages.length > 0
+                          ? project.galleryImages
+                          : [project.imageUrl]
+                      }
                       alt={`${project.title} — ${project.client}`}
-                      width={600}
-                      height={400}
-                      loading="lazy"
-                      decoding="async"
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      intervalMs={3800}
+                      showDots
+                      dotsPosition="top-center"
+                      imgClassName="w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-black/15" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/25 to-black/15 pointer-events-none z-10" />
                     <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 backdrop-blur-md border border-white/20 flex items-center justify-center text-white group-hover:bg-[#714B67] transition-colors">
                       <ArrowUpRight className="w-4 h-4" />
                     </div>

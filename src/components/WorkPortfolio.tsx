@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { CASE_STUDIES, COMPANY_DETAILS } from '../data';
 import { ArrowUpRight, ArrowRight } from 'lucide-react';
+import AutoSlideGallery from './AutoSlideGallery';
 
 export default function WorkPortfolio() {
   const [activeFilter, setActiveFilter] = useState<'all' | 'web' | 'uiux' | 'seo'>('all');
@@ -104,21 +105,24 @@ export default function WorkPortfolio() {
                 aria-label={`View ${project.title} case study details`}
                 className="w-full bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-[#714B67]/40 hover:shadow-xl transition-all duration-300 flex flex-col group focus:outline-none focus:ring-2 focus:ring-[#714B67]"
               >
-                {/* Photo Showcase Container */}
+                {/* Auto-Sliding Photo Showcase Container */}
                 <div className="relative h-60 w-full overflow-hidden bg-slate-100">
-                  <img
-                    src={project.imageUrl}
+                  <AutoSlideGallery
+                    images={
+                      project.galleryImages && project.galleryImages.length > 0
+                        ? project.galleryImages
+                        : [project.imageUrl]
+                    }
                     alt={`${project.title} - ${project.category.toUpperCase()} Project by Apex Tech`}
-                    width={600}
-                    height={400}
-                    loading="lazy"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                    intervalMs={3800}
+                    initialDelayMs={index * 600}
+                    showDots
+                    dotsPosition="top-center"
+                    imgClassName="w-full h-full object-cover object-center group-hover:scale-105 transition-all duration-700 ease-out"
                   />
 
                   {/* Dark Vignette Overlay for Crisp Typography on photo */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-black/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-black/20 pointer-events-none z-10" />
 
                   {/* Top Badges */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">

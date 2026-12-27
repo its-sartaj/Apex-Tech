@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
@@ -8,12 +8,12 @@ import {
   Target,
   Lightbulb,
   TrendingUp,
-  Image as ImageIcon,
   Phone,
 } from 'lucide-react';
 import { CASE_STUDIES, COMPANY_DETAILS, getProjectBySlug } from '../data';
 import NotFound from './NotFound';
 import PageBanner from './PageBanner';
+import AutoSlideGallery from './AutoSlideGallery';
 
 const CATEGORY_LABELS: Record<string, string> = {
   web: 'Websites',
@@ -25,10 +25,8 @@ const CATEGORY_LABELS: Record<string, string> = {
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
   const project = getProjectBySlug(slug);
-  const [activeGalleryIndex, setActiveGalleryIndex] = useState(0);
 
   useEffect(() => {
-    setActiveGalleryIndex(0);
     if (project) {
       document.title = project.seoTitle;
       const metaDesc = document.querySelector('meta[name="description"]');
@@ -52,7 +50,6 @@ export default function CaseStudyDetail() {
   const gallery = project.galleryImages && project.galleryImages.length > 0
     ? project.galleryImages
     : [project.imageUrl];
-  const activeImage = gallery[activeGalleryIndex] || project.imageUrl;
 
   return (
     <div className="bg-white">
@@ -93,54 +90,18 @@ export default function CaseStudyDetail() {
               </p>
             </div>
 
-            {/* Hero Image & Gallery */}
-            <div className="space-y-4">
-              <div className="relative w-full h-72 sm:h-[420px] lg:h-[480px] rounded-3xl overflow-hidden bg-slate-900 shadow-2xl border border-slate-200">
-                <img
-                  src={activeImage}
-                  alt={`${project.title} — ${project.client}`}
-                  width={1200}
-                  height={675}
-                  loading="eager"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-center"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent pointer-events-none" />
-              </div>
-
-              {gallery.length > 1 && (
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-600 mr-1">
-                    <ImageIcon className="w-3.5 h-3.5 text-[#017E84]" />
-                    <span>Visuals:</span>
-                  </span>
-                  {gallery.map((img, idx) => (
-                    <button
-                      key={img}
-                      type="button"
-                      onClick={() => setActiveGalleryIndex(idx)}
-                      aria-label={`View visual ${idx + 1} for ${project.title}`}
-                      className={`relative w-24 h-16 rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
-                        activeGalleryIndex === idx
-                          ? 'border-[#714B67] scale-105 shadow-md'
-                          : 'border-slate-200 opacity-75 hover:opacity-100'
-                      }`}
-                    >
-                      <img
-                        src={img}
-                        alt={`${project.client} screenshot ${idx + 1}`}
-                        width={96}
-                        height={64}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                    </button>
-                  ))}
-                </div>
-              )}
+            {/* Auto-Sliding Hero Gallery (No VISUALS thumbnail strip) */}
+            <div className="relative w-full h-72 sm:h-[420px] lg:h-[480px] rounded-3xl overflow-hidden bg-slate-900 shadow-2xl border border-slate-200">
+              <AutoSlideGallery
+                images={gallery}
+                alt={`${project.title} — ${project.client}`}
+                intervalMs={3500}
+                showArrows
+                showDots
+                dotsPosition="bottom-center"
+                loading="eager"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none z-10" />
             </div>
           </motion.div>
         </div>
