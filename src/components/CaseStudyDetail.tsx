@@ -6,7 +6,6 @@ import {
   ArrowRight,
   Layers,
   Target,
-  Lightbulb,
   TrendingUp,
   Phone,
 } from 'lucide-react';
@@ -14,13 +13,6 @@ import { CASE_STUDIES, COMPANY_DETAILS, getProjectBySlug } from '../data';
 import NotFound from './NotFound';
 import PageBanner from './PageBanner';
 import AutoSlideGallery from './AutoSlideGallery';
-
-const CATEGORY_LABELS: Record<string, string> = {
-  web: 'Websites',
-  uiux: 'UI/UX & Brand',
-  seo: 'SEO & Speed',
-  marketing: 'Growth & Marketing',
-};
 
 export default function CaseStudyDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -72,15 +64,6 @@ export default function CaseStudyDetail() {
             className="space-y-8"
           >
             <div className="max-w-4xl space-y-5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full bg-[#714B67] text-white">
-                  {CATEGORY_LABELS[project.category] || project.category.toUpperCase()}
-                </span>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#005f63] bg-[#017E84]/10 border border-[#017E84]/25 px-3.5 py-1.5 rounded-full">
-                  {project.client}
-                </span>
-              </div>
-
               <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.08]">
                 {project.title}
               </h1>
@@ -126,10 +109,6 @@ export default function CaseStudyDetail() {
             </div>
 
             <div className="bg-slate-50 rounded-3xl p-7 sm:p-9 border border-slate-200 space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#017E84]">
-                <Lightbulb className="w-4 h-4" />
-                <span>Approach &amp; Solution</span>
-              </div>
               <h2 className="font-display font-bold text-2xl text-slate-900">
                 How we built it
               </h2>
@@ -186,9 +165,6 @@ export default function CaseStudyDetail() {
           {/* CTA Section */}
           <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#11141C] to-[#1C1420] text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#2DD4BF] block">
-                Build Something Similar
-              </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-3xl">
                 Ready to launch a project like {project.client}?
               </h2>

@@ -9,6 +9,9 @@ export function getInquiries(): Inquiry[] {
     const raw = typeof window !== 'undefined' && window.localStorage ? localStorage.getItem(STORAGE_KEY) : null;
     if (!raw) return memoryCache || [];
     const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return memoryCache || [];
+    }
     memoryCache = parsed;
     return parsed;
   } catch (err) {
@@ -105,12 +108,14 @@ export function exportInquiriesCSV(): void {
     `"${inq.status}"`,
   ]);
 
-  const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-  const encodedUri = encodeURI(csvContent);
+  const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const objectUrl = URL.createObjectURL(blob);
   const link = document.createElement('a');
-  link.setAttribute('href', encodedUri);
+  link.setAttribute('href', objectUrl);
   link.setAttribute('download', `apex_tech_inquiries_${new Date().toISOString().slice(0, 10)}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+  URL.revokeObjectURL(objectUrl);
 }

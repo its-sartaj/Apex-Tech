@@ -20,13 +20,6 @@ export default function Footer() {
             <p className="text-sm text-slate-600 max-w-sm leading-relaxed font-normal">
               Full-service digital studio specializing in modern web development, UI/UX design systems, technical SEO, and high-conversion digital marketing.
             </p>
-
-            <div className="pt-2 flex items-center gap-3">
-              <div className="inline-flex items-center gap-1.5 text-xs text-emerald-700 font-bold bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span>Taking Q3/Q4 Projects</span>
-              </div>
-            </div>
           </div>
 
           {/* Disciplines Col */}

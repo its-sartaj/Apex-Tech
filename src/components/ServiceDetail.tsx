@@ -2,16 +2,10 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import {
-  Globe,
-  Palette,
-  Search,
-  TrendingUp,
-  Layers,
   Check,
   ArrowRight,
   ArrowLeft,
   ArrowUpRight,
-  Clock,
   Award,
   Phone,
 } from 'lucide-react';
@@ -25,21 +19,6 @@ import {
 import NotFound from './NotFound';
 import PageBanner from './PageBanner';
 import AutoSlideGallery from './AutoSlideGallery';
-
-function getServiceIcon(name: string) {
-  switch (name) {
-    case 'Globe':
-      return <Globe className="w-6 h-6" />;
-    case 'Palette':
-      return <Palette className="w-6 h-6" />;
-    case 'Search':
-      return <Search className="w-6 h-6" />;
-    case 'TrendingUp':
-      return <TrendingUp className="w-6 h-6" />;
-    default:
-      return <Layers className="w-6 h-6" />;
-  }
-}
 
 export default function ServiceDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -87,16 +66,6 @@ export default function ServiceDetail() {
             transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-4xl space-y-6"
           >
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#714B67] text-white flex items-center justify-center shadow-[0_4px_14px_rgba(113,75,103,0.3)]">
-                {getServiceIcon(service.iconName)}
-              </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-full bg-[#017E84]/10 border border-[#017E84]/25 text-[#005f63]">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Typical Timeline: {service.timeline}</span>
-              </span>
-            </div>
-
             <h1 className="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl text-slate-900 tracking-tight leading-[1.08]">
               {service.title}
             </h1>
@@ -141,9 +110,6 @@ export default function ServiceDetail() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 bg-slate-50 rounded-3xl p-7 sm:p-9 border border-slate-200 space-y-6">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] block mb-2">
-                  Scope &amp; Capabilities
-                </span>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 flex items-center gap-2.5">
                   <Award className="w-6 h-6 text-[#714B67] shrink-0" />
                   <span>What's included in {service.title}</span>
@@ -205,9 +171,6 @@ export default function ServiceDetail() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] block mb-2">
-                Execution Framework
-              </span>
               <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">
                 How we deliver this service
               </h2>

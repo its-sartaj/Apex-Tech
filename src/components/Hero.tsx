@@ -33,19 +33,6 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: Core Value Proposition (Instant FCP & LCP) */}
           <div className="lg:col-span-7 space-y-7">
-            {/* Eyebrow badge with glowing pulse - high contrast #005f63 (6.2:1 ratio) */}
-            <div>
-              <div
-                className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#017E84]/10 border border-[#017E84]/30 text-[#005f63] text-xs font-bold uppercase tracking-widest shadow-sm cursor-default"
-              >
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#017E84] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#017E84]" />
-                </span>
-                <span>Full-Service Digital Studio & Website Builder</span>
-              </div>
-            </div>
-
             {/* Main Headline with Instant Paint (Crucial LCP element) */}
             <h1
               className="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05]"

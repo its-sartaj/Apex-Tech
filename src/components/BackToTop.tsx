@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 
@@ -10,6 +11,7 @@ import { ArrowUp } from 'lucide-react';
  * - Ambient glow & micro-bounce hover effect
  */
 export default function BackToTop() {
+  const { pathname } = useLocation();
   const [isVisible, setIsVisible] = useState(false);
   const [isOverFooter, setIsOverFooter] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -23,6 +25,8 @@ export default function BackToTop() {
       if (totalHeight > 0) {
         const progress = Math.min(100, Math.max(0, (currentScrollY / totalHeight) * 100));
         setScrollProgress(progress);
+      } else {
+        setScrollProgress(0);
       }
 
       // Appear once scrolled past the Hero section (~500px)
@@ -40,13 +44,14 @@ export default function BackToTop() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
-    handleScroll(); // Initial check
+    const rafId = requestAnimationFrame(handleScroll);
 
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
   const scrollToTop = () => {
     window.scrollTo({

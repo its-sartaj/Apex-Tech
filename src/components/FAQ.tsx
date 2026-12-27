@@ -1,13 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronDown, HelpCircle, Phone, MessageSquare, Mail, Search, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ChevronDown, Phone, MessageSquare, Mail, Search, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { FAQS, COMPANY_DETAILS } from '../data';
 import { FAQItem } from '../types';
 
 export default function FAQ() {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [openIndices, setOpenIndices] = useState<number[]>([0, 1]); // Open first two by default
+  const [openQuestions, setOpenQuestions] = useState<string[]>(() =>
+    FAQS.slice(0, 2).map((faq) => faq.question)
+  );
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const categories = ['All', 'Process & Timelines', 'Web Development', 'UI/UX & Design', 'SEO & Warranties'];
@@ -20,12 +22,10 @@ export default function FAQ() {
     return matchesCategory && matchesSearch;
   });
 
-  const toggleIndex = (index: number) => {
-    if (openIndices.includes(index)) {
-      setOpenIndices(openIndices.filter((i) => i !== index));
-    } else {
-      setOpenIndices([...openIndices, index]);
-    }
+  const toggleQuestion = (question: string) => {
+    setOpenQuestions((prev) =>
+      prev.includes(question) ? prev.filter((q) => q !== question) : [...prev, question]
+    );
   };
 
   return (
@@ -42,10 +42,6 @@ export default function FAQ() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl mb-12"
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] mb-3 block flex items-center gap-1.5">
-            <HelpCircle className="w-3.5 h-3.5" />
-            <span>Frequently Asked Questions</span>
-          </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             Clear answers about our services, timelines, and delivery.
           </h2>
@@ -107,7 +103,7 @@ export default function FAQ() {
               </div>
             ) : (
               filteredFaqs.map((faq: FAQItem, idx: number) => {
-                const isOpen = openIndices.includes(idx);
+                const isOpen = openQuestions.includes(faq.question);
                 return (
                   <motion.div
                     key={faq.question}
@@ -119,7 +115,7 @@ export default function FAQ() {
                   >
                     <button
                       id={`faq-toggle-${idx}`}
-                      onClick={() => toggleIndex(idx)}
+                      onClick={() => toggleQuestion(faq.question)}
                       className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-slate-900 hover:text-[#714B67] transition-colors cursor-pointer"
                       aria-expanded={isOpen}
                       aria-controls={`faq-answer-${idx}`}

@@ -1,4 +1,4 @@
-import { useState, useEffect, FormEvent } from 'react';
+import { useState, useEffect, useRef, FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Mail, MessageSquare, Send, CheckCircle2, Copy, Check, Clock, Sparkles, AlertCircle } from 'lucide-react';
@@ -45,6 +45,17 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const submitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyPhoneTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyEmailTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current) clearTimeout(submitTimerRef.current);
+      if (copyPhoneTimerRef.current) clearTimeout(copyPhoneTimerRef.current);
+      if (copyEmailTimerRef.current) clearTimeout(copyEmailTimerRef.current);
+    };
+  }, []);
 
   // Field validation and shake state
   const [errors, setErrors] = useState<FormErrors>({});
@@ -111,16 +122,45 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
     }
   };
 
-  const handleCopyPhone = () => {
-    navigator.clipboard.writeText(COMPANY_DETAILS.phoneRaw);
-    setCopiedPhone(true);
-    setTimeout(() => setCopiedPhone(false), 2500);
+  const copyTextSafely = async (text: string): Promise<boolean> => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // Fallback below
+    }
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    } catch {
+      return false;
+    }
   };
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(COMPANY_DETAILS.email);
+  const handleCopyPhone = async () => {
+    const ok = await copyTextSafely(COMPANY_DETAILS.phoneRaw);
+    if (!ok) return;
+    setCopiedPhone(true);
+    if (copyPhoneTimerRef.current) clearTimeout(copyPhoneTimerRef.current);
+    copyPhoneTimerRef.current = setTimeout(() => setCopiedPhone(false), 2500);
+  };
+
+  const handleCopyEmail = async () => {
+    const ok = await copyTextSafely(COMPANY_DETAILS.email);
+    if (!ok) return;
     setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2500);
+    if (copyEmailTimerRef.current) clearTimeout(copyEmailTimerRef.current);
+    copyEmailTimerRef.current = setTimeout(() => setCopiedEmail(false), 2500);
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -140,7 +180,8 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
         scope: projectScope,
         message,
       });
-      setTimeout(() => {
+      if (submitTimerRef.current) clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = setTimeout(() => {
         setIsSubmitting(false);
         setIsSubmitted(true);
       }, 450);
@@ -176,9 +217,6 @@ Message: ${message || 'I would like to discuss a new digital project with your t
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl mb-16"
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] mb-3 block">
-            Direct Discovery & Contact
-          </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             Ready to start the climb to your apex?
           </h2>
@@ -553,7 +591,7 @@ Message: ${message || 'I would like to discuss a new digital project with your t
                     <span className="text-xs font-bold uppercase tracking-wider text-slate-800 block mb-1.5">
                       Target Project Scale
                     </span>
-                    <div className="grid grid-cols-3 gap-2">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                       {['MVP / Rapid Sprint', 'Full Platform Build', 'Enterprise Scale'].map((scope) => (
                         <motion.button
                           key={scope}
@@ -562,7 +600,7 @@ Message: ${message || 'I would like to discuss a new digital project with your t
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                           onClick={() => setProjectScope(scope)}
-                          className={`py-2.5 px-3 min-h-[44px] rounded-xl text-xs font-bold border transition-all truncate cursor-pointer ${
+                          className={`py-2.5 px-3 min-h-[44px] rounded-xl text-xs font-bold border transition-all cursor-pointer leading-snug ${
                             projectScope === scope
                               ? 'bg-[#714B67] text-white border-[#714B67] shadow-sm'
                               : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900'

@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Star, Quote, Sparkles } from 'lucide-react';
+import { Star, Quote } from 'lucide-react';
 import { TESTIMONIALS } from '../data';
 
 export default function Testimonials() {
@@ -14,10 +14,6 @@ export default function Testimonials() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl mb-14"
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] mb-3 block flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Client Feedback & Trust</span>
-          </span>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             Trusted by founders, product leaders & marketers.
           </h2>
@@ -54,8 +50,8 @@ export default function Testimonials() {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-                <div>
+              <div className="pt-4 border-t border-slate-200 flex flex-wrap items-start sm:items-center justify-between gap-3">
+                <div className="min-w-0">
                   <h3 className="font-display font-bold text-sm text-slate-900">
                     {t.name}
                   </h3>
@@ -63,7 +59,7 @@ export default function Testimonials() {
                     {t.role}, <span className="font-semibold text-slate-700">{t.company}</span>
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-[#017E84]/10 border border-[#017E84]/20 text-[#017E84] uppercase tracking-wider">
+                <span className="text-[10px] font-bold px-2.5 py-1 rounded-md bg-[#017E84]/10 border border-[#017E84]/20 text-[#017E84] uppercase tracking-wider leading-tight">
                   {t.projectType}
                 </span>
               </div>

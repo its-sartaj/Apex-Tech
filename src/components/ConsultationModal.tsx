@@ -1,6 +1,6 @@
 import { useState, FormEvent, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Send, MessageSquare, CheckCircle2, Sparkles, ShieldCheck, Phone, Mail, ArrowRight, Lock, AlertCircle } from 'lucide-react';
+import { X, Send, MessageSquare, CheckCircle2, Sparkles, ShieldCheck, ArrowRight, Lock, AlertCircle } from 'lucide-react';
 import { COMPANY_DETAILS, SERVICES } from '../data';
 import { saveInquiry } from '../utils/inquiries';
 import Logo from './Logo';
@@ -45,6 +45,7 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const submitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Field validation and shake state
   const [errors, setErrors] = useState<ModalErrors>({});
@@ -60,6 +61,25 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
       setService(resolveServiceTitle(defaultService));
     }
   }, [defaultService]);
+
+  // Reset transient submission/validation state when modal closes so reopening starts fresh
+  useEffect(() => {
+    if (!isOpen) {
+      setSubmitted(false);
+      setIsSubmitting(false);
+      setSubmitError(null);
+      setErrors({});
+    }
+  }, [isOpen]);
+
+  // Cleanup pending submit timer on unmount
+  useEffect(() => {
+    return () => {
+      if (submitTimerRef.current) {
+        clearTimeout(submitTimerRef.current);
+      }
+    };
+  }, []);
 
   // Lock body scroll cleanly and handle ESC key
   useEffect(() => {
@@ -157,7 +177,8 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
         message: notes,
       });
       // Smooth micro-delay for realistic feedback
-      setTimeout(() => {
+      if (submitTimerRef.current) clearTimeout(submitTimerRef.current);
+      submitTimerRef.current = setTimeout(() => {
         setIsSubmitting(false);
         setSubmitted(true);
       }, 400);

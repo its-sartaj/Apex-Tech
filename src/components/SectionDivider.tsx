@@ -17,7 +17,7 @@ export default function SectionDivider({
   badgeLabel,
 }: SectionDividerProps) {
   return (
-    <div className={`relative w-full overflow-hidden flex items-center justify-center py-6 sm:py-8 select-none ${className}`}>
+    <div data-variant={variant} className={`relative w-full overflow-hidden flex items-center justify-center py-6 sm:py-8 select-none ${className}`}>
       {/* 1. Ambient Background Soft Glow (Breathing Aura - Pure CSS) */}
       <div className="absolute w-3/4 max-w-4xl h-12 bg-[linear-gradient(to_right,transparent,rgba(113,75,103,0.25),rgba(1,126,132,0.25),transparent)] blur-2xl pointer-events-none -z-10 animate-pulse" />
 

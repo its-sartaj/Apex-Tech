@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Mail, MessageSquare, ArrowRight, X } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data';
@@ -8,6 +9,7 @@ interface FloatingContactBarProps {
 }
 
 export default function FloatingContactBar({ onOpenConsultation }: FloatingContactBarProps) {
+  const { pathname } = useLocation();
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const [isOverFooter, setIsOverFooter] = useState(false);
@@ -25,12 +27,13 @@ export default function FloatingContactBar({ onOpenConsultation }: FloatingConta
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
-    handleScroll();
+    const rafId = requestAnimationFrame(handleScroll);
     return () => {
+      cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
   return (
     <AnimatePresence>
