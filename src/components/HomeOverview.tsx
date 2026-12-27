@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Layers, Compass, Briefcase, Star, HelpCircle, PhoneCall } from 'lucide-react';
+import { ArrowRight, Layers, Compass, Briefcase, Star, HelpCircle, PhoneCall, Users } from 'lucide-react';
 import { SERVICES, CASE_STUDIES } from '../data';
 
 interface PageCardItem {
@@ -82,9 +82,36 @@ export default function HomeOverview() {
               Dedicated pages for every part of our studio.
             </h2>
             <p className="text-base text-slate-600 mt-3 leading-relaxed">
-              Jump directly to services, our build process, selected case studies, client reviews, FAQs, or contact details.
+              Jump directly to about us, services, our build process, selected case studies, client reviews, FAQs, or contact details.
             </p>
           </div>
+
+          {/* About Spotlight Strip */}
+          <Link
+            to="/about"
+            className="mb-6 group bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 hover:border-[#714B67]/50 hover:shadow-lg transition-all duration-300 flex flex-col md:flex-row md:items-center justify-between gap-5"
+          >
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#714B67]/10 border border-[#714B67]/20 text-[#714B67] flex items-center justify-center shrink-0">
+                <Users className="w-6 h-6" />
+              </div>
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-widest text-[#017E84]">
+                  Who We Are
+                </span>
+                <h3 className="font-display font-bold text-xl text-slate-900 group-hover:text-[#714B67] transition-colors">
+                  About Apex Tech
+                </h3>
+                <p className="text-sm text-slate-600 mt-0.5 max-w-2xl">
+                  Direct engineer communication, 100% client code ownership, performance-first builds, and a 30-day post-launch warranty.
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#714B67] group-hover:text-[#017E84] transition-colors shrink-0">
+              <span>Learn More About Us</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </span>
+          </Link>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {PAGE_CARDS.map((card) => {

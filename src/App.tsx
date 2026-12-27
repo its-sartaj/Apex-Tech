@@ -9,6 +9,7 @@ import PageSkeleton from './components/PageSkeleton';
 import { SERVICES } from './data';
 
 // Lazy-load page components to keep initial bundle lean and fast
+const About = lazy(() => import('./components/About'));
 const Services = lazy(() => import('./components/Services'));
 const ServiceDetail = lazy(() => import('./components/ServiceDetail'));
 const Process = lazy(() => import('./components/Process'));
@@ -28,6 +29,11 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
     title: 'Apex Tech | Modern Web Development, UI/UX Design & SEO Agency',
     description:
       'Apex Tech is a premier digital studio offering modern web development, UI/UX design systems, technical SEO, and conversion marketing. Call +91 7979968347 to start your project.',
+  },
+  '/about': {
+    title: 'About Us | Apex Tech — Digital Studio & Engineering Team',
+    description:
+      'Learn about Apex Tech — direct engineer communication, 100% client code ownership, Core Web Vitals performance-first builds, and a 30-day post-launch warranty.',
   },
   '/services': {
     title: 'Services | Apex Tech — Web Development, UI/UX & SEO',
@@ -111,6 +117,15 @@ export default function App() {
                 <>
                   <Hero />
                   <HomeOverview />
+                </>
+              }
+            />
+            <Route
+              path="/about"
+              element={
+                <>
+                  <PageBanner items={[{ label: 'About' }]} />
+                  <About />
                 </>
               }
             />

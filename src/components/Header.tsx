@@ -112,6 +112,22 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
               />
             </Link>
 
+            {/* About */}
+            <Link
+              to="/about"
+              aria-current={isNavActive('/about') ? 'page' : undefined}
+              className={`whitespace-nowrap transition-all py-1.5 relative group ${
+                isNavActive('/about') ? 'text-[#714B67]' : 'hover:text-[#714B67]'
+              }`}
+            >
+              <span>About</span>
+              <span
+                className={`absolute bottom-0 left-0 h-[2px] bg-[#714B67] transition-all ${
+                  isNavActive('/about') ? 'w-full' : 'w-0 group-hover:w-full'
+                }`}
+              />
+            </Link>
+
             {/* Services Dropdown */}
             <div
               className="relative"
@@ -414,6 +430,20 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
               }`}
             >
               Home
+            </Link>
+
+            {/* About */}
+            <Link
+              to="/about"
+              aria-current={isNavActive('/about') ? 'page' : undefined}
+              onClick={() => setMobileMenuOpen(false)}
+              className={`py-2.5 px-3 rounded-xl transition-colors ${
+                isNavActive('/about')
+                  ? 'bg-[#714B67]/10 text-[#714B67] font-bold'
+                  : 'hover:text-[#714B67] hover:bg-slate-50'
+              }`}
+            >
+              About
             </Link>
 
             {/* Services Accordion */}

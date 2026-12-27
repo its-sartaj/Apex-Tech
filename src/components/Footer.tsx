@@ -135,6 +135,7 @@ export default function Footer() {
 
           <div className="flex items-center gap-6">
             <Link to="/" className="hover:text-[#714B67] text-slate-600 transition-colors">Home</Link>
+            <Link to="/about" className="hover:text-[#714B67] text-slate-600 transition-colors">About</Link>
             <Link to="/services" className="hover:text-[#714B67] text-slate-600 transition-colors">Services</Link>
             <Link to="/work" className="hover:text-[#714B67] text-slate-600 transition-colors">Portfolio</Link>
             <Link to="/contact" className="hover:text-[#714B67] text-slate-600 transition-colors">Contact</Link>

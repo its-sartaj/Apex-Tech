@@ -159,6 +159,14 @@ const topLevelRoutes = [
     changefreq: 'weekly',
   },
   {
+    path: '/about',
+    title: 'About Us | Apex Tech — Digital Studio & Engineering Team',
+    description:
+      'Learn about Apex Tech — direct engineer communication, 100% client code ownership, Core Web Vitals performance-first builds, and a 30-day post-launch warranty.',
+    priority: '0.8',
+    changefreq: 'monthly',
+  },
+  {
     path: '/services',
     title: 'Services | Apex Tech — Web Development, UI/UX & SEO',
     description:
