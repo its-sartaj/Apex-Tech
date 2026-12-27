@@ -217,9 +217,9 @@ Message: ${message || 'I would like to discuss a new digital project with your t
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl mb-16"
         >
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             Ready to start the climb to your apex?
-          </h2>
+          </h1>
           <p className="text-base sm:text-lg text-slate-600 mt-3 font-normal">
             Reach out directly by phone, WhatsApp, or email. We respond to all project inquiries within 2 hours.
           </p>
@@ -397,9 +397,9 @@ Message: ${message || 'I would like to discuss a new digital project with your t
                   >
                     <CheckCircle2 className="w-10 h-10" />
                   </motion.div>
-                  <h3 className="font-display font-extrabold text-3xl text-slate-900">
+                  <h2 className="font-display font-extrabold text-3xl text-slate-900">
                     Message Sent Successfully!
-                  </h3>
+                  </h2>
                   <p className="text-slate-600 text-sm max-w-md mx-auto leading-relaxed font-normal">
                     Thank you, <strong className="text-slate-900">{name}</strong>. An Apex Tech solutions architect will review your project requirements and get in touch at <strong className="text-slate-900">{email}</strong> / <strong className="text-slate-900 font-mono">{phone || 'your phone'}</strong> within 2 hours.
                   </p>

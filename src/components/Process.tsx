@@ -36,9 +36,9 @@ export default function Process() {
           <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] mb-3 block">
             How We Work
           </span>
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             The ascent, mapped out step-by-step.
-          </h2>
+          </h1>
           <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed font-normal">
             Every project climbs through four clearly defined stages with continuous staging links and zero surprises. You always know what is being built, why, and what comes next.
           </p>
@@ -79,13 +79,13 @@ export default function Process() {
 
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <h3
+                      <h2
                         className={`font-display font-bold text-lg ${
                           isActive ? 'text-slate-900' : 'text-slate-800'
                         }`}
                       >
                         {stage.name}
-                      </h3>
+                      </h2>
                       <span
                         className={`text-xs font-bold px-2 py-0.5 rounded ${
                           isActive
@@ -137,9 +137,9 @@ export default function Process() {
                   <span className="text-[11px] font-bold uppercase tracking-widest text-[#017E84]">
                     Phase {PROCESS_STAGES[activeStage].number} Details
                   </span>
-                  <h3 className="font-display font-bold text-2xl text-slate-900">
+                  <h2 className="font-display font-bold text-2xl text-slate-900">
                     {PROCESS_STAGES[activeStage].name}
-                  </h3>
+                  </h2>
                 </div>
               </div>
 
@@ -154,9 +154,9 @@ export default function Process() {
               </p>
 
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 mb-3">
                   Core Stage Activities:
-                </h4>
+                </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {PROCESS_STAGES[activeStage].activities.map((act, i) => (
                     <div

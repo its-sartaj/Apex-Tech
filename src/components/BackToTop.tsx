@@ -74,7 +74,7 @@ export default function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
           transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-          className={`fixed bottom-6 left-6 z-40 select-none ${isContactPage ? 'hidden xl:block' : ''}`}
+          className={`fixed bottom-6 left-6 z-40 select-none hidden md:block ${isContactPage ? 'md:hidden xl:block' : ''}`}
         >
           {/* Ambient Glow */}
           <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-[#714B67]/20 via-[#017E84]/20 to-transparent blur-md pointer-events-none -z-10" />
@@ -91,6 +91,7 @@ export default function BackToTop() {
           >
             {/* Circular SVG Scroll Progress Ring */}
             <svg
+              aria-hidden="true"
               className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none p-[1.5px]"
               viewBox="0 0 48 48"
             >

@@ -459,7 +459,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
                   to="/services"
                   aria-current={isNavActive('/services') ? 'page' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 py-2.5 px-3"
+                  className="flex-1 py-2.5 px-3 min-h-[44px] flex items-center"
                 >
                   Services
                 </Link>
@@ -468,7 +468,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
                   aria-label="Expand Services submenu"
                   aria-expanded={mobileAccordion === 'services'}
                   onClick={() => toggleMobileAccordion('services')}
-                  className="p-2.5 px-3.5 text-slate-600 hover:text-[#714B67] cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-600 hover:text-[#714B67] cursor-pointer"
                 >
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-200 ${
@@ -541,7 +541,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
                   to="/work"
                   aria-current={isNavActive('/work') ? 'page' : undefined}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 py-2.5 px-3"
+                  className="flex-1 py-2.5 px-3 min-h-[44px] flex items-center"
                 >
                   Work
                 </Link>
@@ -550,7 +550,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
                   aria-label="Expand Work submenu"
                   aria-expanded={mobileAccordion === 'work'}
                   onClick={() => toggleMobileAccordion('work')}
-                  className="p-2.5 px-3.5 text-slate-600 hover:text-[#714B67] cursor-pointer"
+                  className="min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-600 hover:text-[#714B67] cursor-pointer"
                 >
                   <ChevronDown
                     className={`w-4 h-4 transition-transform duration-200 ${

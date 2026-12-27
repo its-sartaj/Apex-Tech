@@ -83,6 +83,7 @@ export default function CaseStudyDetail() {
                 showDots
                 dotsPosition="bottom-center"
                 loading="eager"
+                fetchPriority="high"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-transparent pointer-events-none z-10" />
             </div>

@@ -26,44 +26,44 @@ const BackToTop = lazy(() => import('./components/BackToTop'));
 
 const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Apex Tech | Modern Web Development, UI/UX Design & SEO Agency',
+    title: 'Apex Tech | Web Development, UI/UX & SEO Agency',
     description:
-      'Apex Tech is a premier digital studio offering modern web development, UI/UX design systems, technical SEO, and conversion marketing. Call +91 7979968347 to start your project.',
+      'Apex Tech builds high-performing websites, UI/UX design systems, and technical SEO for ambitious brands. Call +91 7979968347 to start your project today.',
   },
   '/about': {
-    title: 'About Us | Apex Tech — Digital Studio & Engineering Team',
+    title: 'About Apex Tech | Web & UI/UX Digital Studio',
     description:
-      'Learn about Apex Tech — direct engineer communication, 100% client code ownership, Core Web Vitals performance-first builds, and a 30-day post-launch warranty.',
+      'Meet Apex Tech — a focused digital studio uniting React engineering, Figma UI/UX design systems, and technical SEO with 40+ shipped websites and designs.',
   },
   '/services': {
-    title: 'Services | Apex Tech — Web Development, UI/UX & SEO',
+    title: 'Services | Web Dev, UI/UX & SEO | Apex Tech',
     description:
-      'Explore our four core disciplines: Modern Web Development, UI/UX & Brand Design, Technical SEO & Speed Optimization, and Conversion Landing Pages.',
+      'Explore four core disciplines from Apex Tech: Modern Web Development, UI/UX & Brand Design, Technical SEO & Speed Optimization, and Conversion Pages.',
   },
   '/process': {
-    title: 'Our Process | Apex Tech — How We Build',
+    title: 'Our Process | How We Build | Apex Tech',
     description:
-      'See how every project climbs from Discovery & Scope to UI/UX Design, Agile Build, and Summit Launch.',
+      'See how Apex Tech delivers every project across four clear sprints: Discovery & Scope, Figma UI/UX Design, Agile Frontend Build, and Summit Launch QA.',
   },
   '/work': {
     title: 'Featured Work & Case Studies | Apex Tech',
     description:
-      'Explore real production websites, UI/UX design systems, and technical SEO case studies built by Apex Tech.',
+      'Explore six real production websites, SaaS web apps, editorial UI/UX design systems, and technical SEO growth case studies built by Apex Tech.',
   },
   '/reviews': {
-    title: 'Client Reviews | Apex Tech',
+    title: 'Client Reviews & Testimonials | Apex Tech',
     description:
-      'Read verified feedback from founders, creative directors, and partners who worked with Apex Tech.',
+      'Read verified 5-star testimonials from founders, creative directors, and partners who scaled their web presence and organic leads with Apex Tech.',
   },
   '/faq': {
-    title: 'FAQ | Apex Tech — Frequently Asked Questions',
+    title: 'FAQ | Pricing, Ownership & SEO | Apex Tech',
     description:
-      'Clear answers about starting a project, turnaround timelines, code ownership, SEO, and post-launch warranties.',
+      'Get clear answers on starting a project with Apex Tech, turnaround timelines, 100% code ownership, Core Web Vitals speed, SEO migrations, and warranties.',
   },
   '/contact': {
-    title: 'Contact Us | Apex Tech — Start Your Project',
+    title: 'Contact Apex Tech | Start Your Web Project',
     description:
-      'Reach Apex Tech directly by phone, WhatsApp, email, or project inquiry form. Response within 2 hours.',
+      'Contact Apex Tech directly by phone (+91 7979968347), WhatsApp, email, or our project inquiry form. Guaranteed response within 2 hours, Mon–Sat.',
   },
 };
 

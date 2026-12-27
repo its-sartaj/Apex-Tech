@@ -267,7 +267,7 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
               stiffness: 320,
               mass: 0.8,
             }}
-            className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 relative z-10 overflow-hidden"
+            className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90dvh] flex flex-col shadow-2xl border border-slate-200 relative z-10 overflow-hidden"
           >
             {/* 1. FIXED MODAL HEADER (Always Visible at Top) */}
             <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white z-20">

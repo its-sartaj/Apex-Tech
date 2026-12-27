@@ -61,6 +61,7 @@ export default function About() {
                   width={1000}
                   height={750}
                   loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center"

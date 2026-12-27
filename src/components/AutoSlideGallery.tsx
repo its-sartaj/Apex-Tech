@@ -10,6 +10,7 @@ interface AutoSlideGalleryProps {
   showDots?: boolean;
   dotsPosition?: 'bottom-center' | 'top-center';
   loading?: 'eager' | 'lazy';
+  fetchPriority?: 'high' | 'low' | 'auto';
   imgClassName?: string;
 }
 
@@ -22,6 +23,7 @@ export default function AutoSlideGallery({
   showDots = true,
   dotsPosition = 'bottom-center',
   loading = 'lazy',
+  fetchPriority = 'auto',
   imgClassName = 'w-full h-full object-cover object-center',
 }: AutoSlideGalleryProps) {
   const uniqueImages = images.filter(Boolean);
@@ -79,10 +81,11 @@ export default function AutoSlideGallery({
             width={1200}
             height={675}
             loading={idx === 0 ? loading : 'lazy'}
+            fetchPriority={idx === 0 ? fetchPriority : 'low'}
             decoding="async"
             referrerPolicy="no-referrer"
             aria-hidden={!isActive}
-            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${imgClassName} ${
+            className={`absolute inset-0 will-change-[opacity] transition-opacity duration-700 ease-in-out ${imgClassName} ${
               isActive ? 'opacity-100 z-0' : 'opacity-0 -z-10 pointer-events-none'
             }`}
           />

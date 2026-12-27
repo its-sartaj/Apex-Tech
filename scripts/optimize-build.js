@@ -8,8 +8,8 @@ const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
 const indexPath = path.join(distDir, 'index.html');
 
-const SITE_ORIGIN = 'https://its-sartaj.github.io';
-const SITE_BASE = (process.env.VITE_BASE_PATH || '/Apex-Tech/').replace(/\/+$/, '');
+const SITE_ORIGIN = 'https://www.apextech.publicvm.com';
+const SITE_BASE = (process.env.VITE_BASE_PATH || '/').replace(/\/+$/, '');
 const SITE_URL = `${SITE_ORIGIN}${SITE_BASE}`;
 const DEFAULT_OG_IMAGE = 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=80';
 
@@ -142,6 +142,12 @@ function createSubpageHtml(template, route) {
     `<meta name="twitter:image" content="${image}" />`
   );
 
+  // Inject per-route structured JSON-LD (FAQPage on /faq, Service on /services/*)
+  if (route.jsonLd) {
+    const ldScript = `\n    <script type="application/ld+json">\n${JSON.stringify(route.jsonLd, null, 2)}\n    </script>`;
+    out = out.replace('</body>', `${ldScript}\n</body>`);
+  }
+
   return out;
 }
 
@@ -149,36 +155,108 @@ function createSubpageHtml(template, route) {
 const services = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/services.json'), 'utf8'));
 const projects = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/projects.json'), 'utf8'));
 
+const FAQ_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${SITE_URL}/faq#faq`,
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'How do I start a project with Apex Tech?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Simply call us directly at +91 7979968347, send a WhatsApp message, or drop an email to apextech.servicess@gmail.com. We schedule a free 20-minute discovery discussion to understand your requirements and deliver a clear scope and timeline roadmap within 24 hours.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is your typical turnaround timeline for a website or landing page?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'High-converting marketing landing pages typically take 5 to 10 business days. Full multi-page brand websites with custom UI/UX design, interactive components, responsive testing, and on-page SEO setup take 2 to 4 weeks. We provide staging links from week one so you see continuous progress.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do I get 100% ownership of the code and Figma design files?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes, absolutely. Once final delivery is completed and approved, you own 100% of all intellectual property, source code repositories (GitHub/GitLab), Figma design systems, visual assets, and deployment configurations. There are no lock-ins or proprietary licensing fees.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How do you guarantee 95+ Google Core Web Vitals and lightning page speed?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'We build with modern frameworks like React, Next.js, and lightweight Tailwind CSS. We optimize WebP/AVIF image compression, bundle splitting, clean semantic HTML5 markup, and CDN edge delivery. Every build is rigorously tested across mobile and desktop Lighthouse audits before launch.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'What is your design revision process during the UI/UX stage?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Before writing any code, we craft high-fidelity Figma prototypes representing the exact layout, typography, and responsive breakpoints. We iterate collaboratively with you through live feedback until you are 100% satisfied with the visual direction.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can you redesign our existing website without hurting our current SEO rankings?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. When redesigning an existing site, we audit your top-ranking URLs, preserve URL structures and meta titles, implement 301 redirects where needed, and enhance your semantic JSON-LD schema so you maintain and improve your Google search authority.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does direct communication work during active development?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'You have direct contact with the actual designers and developers via dedicated phone calls (+91 7979968347), WhatsApp, and email. No endless ticket queues, account manager layers, or delayed communication.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Do you provide post-launch support and a warranty?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Every project comes with a complimentary 30-day post-launch warranty for bug fixes, speed calibration, and minor content adjustments. We also offer flexible on-demand support for future feature expansions.',
+      },
+    },
+  ],
+};
+
 const topLevelRoutes = [
   {
     path: '/',
-    title: 'Apex Tech | Modern Web Development, UI/UX Design & SEO Agency',
+    title: 'Apex Tech | Web Development, UI/UX & SEO Agency',
     description:
-      'Apex Tech is a premier digital studio offering modern web development, UI/UX design systems, technical SEO, and conversion marketing. Call +91 7979968347 to start your project.',
+      'Apex Tech builds high-performing websites, UI/UX design systems, and technical SEO for ambitious brands. Call +91 7979968347 to start your project today.',
     priority: '1.0',
     changefreq: 'weekly',
   },
   {
     path: '/about',
-    title: 'About Us | Apex Tech — Digital Studio & Engineering Team',
+    title: 'About Apex Tech | Web & UI/UX Digital Studio',
     description:
-      'Learn about Apex Tech — direct engineer communication, 100% client code ownership, Core Web Vitals performance-first builds, and a 30-day post-launch warranty.',
+      'Meet Apex Tech — a focused digital studio uniting React engineering, Figma UI/UX design systems, and technical SEO with 40+ shipped websites and designs.',
     priority: '0.8',
     changefreq: 'monthly',
   },
   {
     path: '/services',
-    title: 'Services | Apex Tech — Web Development, UI/UX & SEO',
+    title: 'Services | Web Dev, UI/UX & SEO | Apex Tech',
     description:
-      'Explore our four core disciplines: Modern Web Development, UI/UX & Brand Design, Technical SEO & Speed Optimization, and Conversion Landing Pages.',
+      'Explore four core disciplines from Apex Tech: Modern Web Development, UI/UX & Brand Design, Technical SEO & Speed Optimization, and Conversion Pages.',
     priority: '0.9',
     changefreq: 'weekly',
   },
   {
     path: '/process',
-    title: 'Our Process | Apex Tech — How We Build',
+    title: 'Our Process | How We Build | Apex Tech',
     description:
-      'See how every project climbs from Discovery & Scope to UI/UX Design, Agile Build, and Summit Launch.',
+      'See how Apex Tech delivers every project across four clear sprints: Discovery & Scope, Figma UI/UX Design, Agile Frontend Build, and Summit Launch QA.',
     priority: '0.8',
     changefreq: 'monthly',
   },
@@ -186,31 +264,32 @@ const topLevelRoutes = [
     path: '/work',
     title: 'Featured Work & Case Studies | Apex Tech',
     description:
-      'Explore real production websites, UI/UX design systems, and technical SEO case studies built by Apex Tech.',
+      'Explore six real production websites, SaaS web apps, editorial UI/UX design systems, and technical SEO growth case studies built by Apex Tech.',
     priority: '0.9',
     changefreq: 'weekly',
   },
   {
     path: '/reviews',
-    title: 'Client Reviews | Apex Tech',
+    title: 'Client Reviews & Testimonials | Apex Tech',
     description:
-      'Read verified feedback from founders, creative directors, and partners who worked with Apex Tech.',
+      'Read verified 5-star testimonials from founders, creative directors, and partners who scaled their web presence and organic leads with Apex Tech.',
     priority: '0.7',
     changefreq: 'monthly',
   },
   {
     path: '/faq',
-    title: 'FAQ | Apex Tech — Frequently Asked Questions',
+    title: 'FAQ | Pricing, Ownership & SEO | Apex Tech',
     description:
-      'Clear answers about starting a project, turnaround timelines, code ownership, SEO, and post-launch warranties.',
+      'Get clear answers on starting a project with Apex Tech, turnaround timelines, 100% code ownership, Core Web Vitals speed, SEO migrations, and warranties.',
+    jsonLd: FAQ_JSON_LD,
     priority: '0.7',
     changefreq: 'monthly',
   },
   {
     path: '/contact',
-    title: 'Contact Us | Apex Tech — Start Your Project',
+    title: 'Contact Apex Tech | Start Your Web Project',
     description:
-      'Reach Apex Tech directly by phone, WhatsApp, email, or project inquiry form. Response within 2 hours.',
+      'Contact Apex Tech directly by phone (+91 7979968347), WhatsApp, email, or our project inquiry form. Guaranteed response within 2 hours, Mon–Sat.',
     priority: '0.9',
     changefreq: 'monthly',
   },
@@ -220,6 +299,34 @@ const serviceRoutes = services.map((s) => ({
   path: `/services/${s.slug}`,
   title: s.seoTitle,
   description: s.seoDescription,
+  jsonLd: {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_URL}/services/${s.slug}#service`,
+    name: s.title,
+    description: s.longDesc,
+    serviceType: s.title,
+    url: `${SITE_URL}/services/${s.slug}`,
+    provider: {
+      '@type': 'ProfessionalService',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'Apex Tech',
+      telephone: '+917979968347',
+      email: 'apextech.servicess@gmail.com',
+    },
+    areaServed: 'Global',
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${s.title} Deliverables`,
+      itemListElement: s.deliverables.map((d) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: d,
+        },
+      })),
+    },
+  },
   priority: '0.9',
   changefreq: 'monthly',
 }));

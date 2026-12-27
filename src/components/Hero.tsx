@@ -35,12 +35,13 @@ export default function Hero() {
           <div className="lg:col-span-7 space-y-7">
             {/* Main Headline with Instant Paint (Crucial LCP element) */}
             <h1
-              className="font-display font-extrabold text-4xl sm:text-5xl lg:text-7xl text-slate-900 tracking-tight leading-[1.05]"
+              className="font-display font-extrabold text-[clamp(2.2rem,7.2vw,4.5rem)] text-slate-900 tracking-tight leading-[1.06]"
             >
               We build the climb <br />
               <span className="bg-gradient-to-r from-[#714B67] via-[#9B6C8F] to-[#017E84] bg-clip-text text-transparent relative inline-block">
                 to your apex.
                 <svg
+                  aria-hidden="true"
                   className="absolute -bottom-2.5 left-0 w-full text-[#017E84]"
                   height="10"
                   viewBox="0 0 200 10"
@@ -148,7 +149,7 @@ export default function Hero() {
 
               {/* Dynamic Summit Visual SVG with Glowing Waypoints */}
               <div className="relative w-full h-60 flex items-center justify-center">
-                <svg viewBox="0 0 500 340" fill="none" className="w-full h-full drop-shadow-xl">
+                <svg aria-hidden="true" viewBox="0 0 500 340" fill="none" className="w-full h-full drop-shadow-xl">
                   <defs>
                     <linearGradient id="heroPeakGrad" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#714B67" stopOpacity="0.45" />

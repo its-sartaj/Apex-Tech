@@ -1,6 +1,6 @@
 # Apex Tech — Comprehensive LLM Context & Agent Manual
 
-> Comprehensive system documentation and service manual for LLM agents, web crawlers, and AI search engines interacting with Apex Tech (https://its-sartaj.github.io/Apex-Tech/).
+> Comprehensive system documentation and service manual for LLM agents, web crawlers, and AI search engines interacting with Apex Tech (https://www.apextech.publicvm.com/).
 
 ## 1. Company Overview
 - Name: Apex Tech

@@ -5,38 +5,38 @@
 Apex Tech operates with direct engineer communication, clean client-owned code repositories, guaranteed delivery milestones, and a complimentary 30-day post-launch warranty.
 
 ## Company
-- [About Apex Tech](https://its-sartaj.github.io/Apex-Tech/about): Studio overview, mission, and delivery metrics.
+- [About Apex Tech](https://www.apextech.publicvm.com/about): Studio overview, mission, and delivery metrics.
 
 ## Core Capabilities & Services
-- [All Services](https://its-sartaj.github.io/Apex-Tech/services): Overview of all four core disciplines.
-- [Modern Web Development](https://its-sartaj.github.io/Apex-Tech/services/modern-web-development): High-performance, pixel-perfect web applications built with React 19, TypeScript, and Tailwind CSS.
-- [UI/UX & Brand Design](https://its-sartaj.github.io/Apex-Tech/services/ui-ux-brand-design): Digital design systems, interactive Figma prototypes, and conversion rate optimized user interfaces.
-- [Technical SEO & Speed Optimization](https://its-sartaj.github.io/Apex-Tech/services/technical-seo-speed): On-page SEO, structured Schema.org JSON-LD data, and Core Web Vitals speed tuning.
-- [Conversion Landing Pages & Growth](https://its-sartaj.github.io/Apex-Tech/services/conversion-landing-pages): High-converting marketing landing pages engineered for lead generation.
+- [All Services](https://www.apextech.publicvm.com/services): Overview of all four core disciplines.
+- [Modern Web Development](https://www.apextech.publicvm.com/services/modern-web-development): High-performance, pixel-perfect web applications built with React 19, TypeScript, and Tailwind CSS.
+- [UI/UX & Brand Design](https://www.apextech.publicvm.com/services/ui-ux-brand-design): Digital design systems, interactive Figma prototypes, and conversion rate optimized user interfaces.
+- [Technical SEO & Speed Optimization](https://www.apextech.publicvm.com/services/technical-seo-speed): On-page SEO, structured Schema.org JSON-LD data, and Core Web Vitals speed tuning.
+- [Conversion Landing Pages & Growth](https://www.apextech.publicvm.com/services/conversion-landing-pages): High-converting marketing landing pages engineered for lead generation.
 
 ## Selected Works & Case Studies
-- [All Case Studies](https://its-sartaj.github.io/Apex-Tech/work): Complete portfolio of shipped work.
-- [Velvet & Oak Lifestyle](https://its-sartaj.github.io/Apex-Tech/work/velvet-oak-lifestyle): Modern e-commerce storefront with modular CMS blocks.
-- [Pulse Wellness Network](https://its-sartaj.github.io/Apex-Tech/work/pulse-wellness-network): SaaS platform and responsive web application.
-- [Credence Wealth Advisory](https://its-sartaj.github.io/Apex-Tech/work/credence-wealth-advisory): Business enterprise portal and technical SEO optimization.
-- [Studio Apex Architects](https://its-sartaj.github.io/Apex-Tech/work/studio-apex-architects): Editorial design system and digital portfolio.
-- [Aura Skin & Wellness Clinic](https://its-sartaj.github.io/Apex-Tech/work/aura-skin-wellness-clinic): Medical practice and aesthetic clinic web portal.
-- [Vortex Analytics & Apps](https://its-sartaj.github.io/Apex-Tech/work/vortex-analytics-apps): Cloud management suite and high-conversion SaaS website.
+- [All Case Studies](https://www.apextech.publicvm.com/work): Complete portfolio of shipped work.
+- [Velvet & Oak Lifestyle](https://www.apextech.publicvm.com/work/velvet-oak-lifestyle): Modern e-commerce storefront with modular CMS blocks.
+- [Pulse Wellness Network](https://www.apextech.publicvm.com/work/pulse-wellness-network): SaaS platform and responsive web application.
+- [Credence Wealth Advisory](https://www.apextech.publicvm.com/work/credence-wealth-advisory): Business enterprise portal and technical SEO optimization.
+- [Studio Apex Architects](https://www.apextech.publicvm.com/work/studio-apex-architects): Editorial design system and digital portfolio.
+- [Aura Skin & Wellness Clinic](https://www.apextech.publicvm.com/work/aura-skin-wellness-clinic): Medical practice and aesthetic clinic web portal.
+- [Vortex Analytics & Apps](https://www.apextech.publicvm.com/work/vortex-analytics-apps): Cloud management suite and high-conversion SaaS website.
 
 ## Execution Framework & Process
-- [Our Process](https://its-sartaj.github.io/Apex-Tech/process): Four clearly defined stages from Discovery & Scope to UI/UX Design, Frontend Crafting, and Summit Launch.
+- [Our Process](https://www.apextech.publicvm.com/process): Four clearly defined stages from Discovery & Scope to UI/UX Design, Frontend Crafting, and Summit Launch.
 
 ## Client Testimonials & Results
-- [Client Reviews](https://its-sartaj.github.io/Apex-Tech/reviews): 5.0 rating across 40+ shipped projects with verified client feedback.
+- [Client Reviews](https://www.apextech.publicvm.com/reviews): 5.0 rating across 40+ shipped projects with verified client feedback.
 
 ## Frequently Asked Questions
-- [Frequently Asked Questions](https://its-sartaj.github.io/Apex-Tech/faq): Detailed answers regarding pricing, code ownership (100% client-owned), turnaround timelines, and warranty.
+- [Frequently Asked Questions](https://www.apextech.publicvm.com/faq): Detailed answers regarding pricing, code ownership (100% client-owned), turnaround timelines, and warranty.
 
 ## Direct Contact & Consultation
 - [Direct Phone](tel:+917979968347): +91 7979968347 (Mon–Sat 9:00 AM – 8:00 PM IST)
 - [Instant WhatsApp](https://wa.me/917979968347): Direct chat with engineering team
 - [Official Email](mailto:apextech.servicess@gmail.com): apextech.servicess@gmail.com
-- [Contact Form](https://its-sartaj.github.io/Apex-Tech/contact): 20-minute discovery request
+- [Contact Form](https://www.apextech.publicvm.com/contact): 20-minute discovery request
 
 ## Optional
-- [Full Context Documentation](https://its-sartaj.github.io/Apex-Tech/llms-full.txt): Complete uncompressed textual context for deep AI reasoning.
+- [Full Context Documentation](https://www.apextech.publicvm.com/llms-full.txt): Complete uncompressed textual context for deep AI reasoning.

@@ -38,6 +38,7 @@ export function ApexAnimatedMark({
           width={size}
           height={size}
           loading="eager"
+          fetchPriority="high"
           decoding="async"
           className="w-full h-full object-cover scale-[1.15]"
         />

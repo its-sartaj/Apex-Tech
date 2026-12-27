@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { defineConfig } from 'vite';
 
-// Set to '/Apex-Tech/' for GitHub Pages project site; switch to '/' (or set VITE_BASE_PATH=/) for a custom domain.
-const SITE_BASE = process.env.VITE_BASE_PATH || '/Apex-Tech/';
+// Serve from root '/' for custom domain www.apextech.publicvm.com (override with VITE_BASE_PATH if needed).
+const SITE_BASE = process.env.VITE_BASE_PATH || '/';
 
 export default defineConfig({
   base: SITE_BASE,

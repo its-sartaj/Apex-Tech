@@ -42,9 +42,9 @@ export default function FAQ() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-3xl mb-12"
         >
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             Clear answers about our services, timelines, and delivery.
-          </h2>
+          </h1>
           <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed font-normal">
             Everything you need to know about starting a project, code ownership, revision rounds, and direct engineer communication with Apex Tech.
           </p>
@@ -172,9 +172,9 @@ export default function FAQ() {
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#017E84] block mb-1">
                 Have a different question?
               </span>
-              <h3 className="font-display font-bold text-xl text-slate-900">
+              <h2 className="font-display font-bold text-xl text-slate-900">
                 Speak directly with an engineer.
-              </h3>
+              </h2>
               <p className="text-xs text-slate-600 mt-2 leading-relaxed">
                 Skip the ticket queues. Talk directly to our technical team about your project goals, custom specs, or specific timeline constraints.
               </p>

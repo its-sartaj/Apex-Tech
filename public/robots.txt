@@ -33,4 +33,4 @@ Allow: /
 Disallow: /api/
 
 # Sitemap location
-Sitemap: https://its-sartaj.github.io/Apex-Tech/sitemap.xml
+Sitemap: https://www.apextech.publicvm.com/sitemap.xml

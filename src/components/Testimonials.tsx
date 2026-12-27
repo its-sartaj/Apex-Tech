@@ -14,9 +14,9 @@ export default function Testimonials() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl mb-14"
         >
-          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
+          <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             Trusted by founders, product leaders & marketers.
-          </h2>
+          </h1>
           <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed font-normal">
             Real feedback from growing companies who partnered with Apex Tech for modern website design, frontend engineering, and search optimization.
           </p>
@@ -52,9 +52,9 @@ export default function Testimonials() {
 
               <div className="pt-4 border-t border-slate-200 flex flex-wrap items-start sm:items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h3 className="font-display font-bold text-sm text-slate-900">
+                  <h2 className="font-display font-bold text-sm text-slate-900">
                     {t.name}
-                  </h3>
+                  </h2>
                   <div className="text-xs text-slate-500">
                     {t.role}, <span className="font-semibold text-slate-700">{t.company}</span>
                   </div>

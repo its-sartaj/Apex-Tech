@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://its-sartaj.github.io/Apex-Tech/",
+  "homepage": "https://www.apextech.publicvm.com/",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/optimize-build.js",

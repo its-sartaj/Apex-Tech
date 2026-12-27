@@ -10,7 +10,7 @@ export default function Footer() {
   return (
     <footer id="site-footer" className="bg-slate-50 text-slate-700 pt-16 pb-20 sm:pb-16 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-200">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-200">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
             <Link to="/" className="inline-flex focus:outline-none">
@@ -24,9 +24,9 @@ export default function Footer() {
 
           {/* Disciplines Col */}
           <div>
-            <h3 className="font-display font-bold text-xs uppercase tracking-widest text-slate-900 mb-4">
+            <h2 className="font-display font-bold text-xs uppercase tracking-widest text-slate-900 mb-4">
               Disciplines
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-xs text-slate-600">
               {SERVICES.map((service) => (
                 <li key={service.slug}>
@@ -53,9 +53,9 @@ export default function Footer() {
 
           {/* Ascent Process Col */}
           <div>
-            <h3 className="font-display font-bold text-xs uppercase tracking-widest text-slate-900 mb-4">
+            <h2 className="font-display font-bold text-xs uppercase tracking-widest text-slate-900 mb-4">
               The Ascent
-            </h3>
+            </h2>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
                 <Link to="/process" className="hover:text-[#714B67] transition-colors">
@@ -87,9 +87,9 @@ export default function Footer() {
 
           {/* Direct Contact Col */}
           <div>
-            <h3 className="font-display font-bold text-xs uppercase tracking-widest text-slate-900 mb-4">
+            <h2 className="font-display font-bold text-xs uppercase tracking-widest text-slate-900 mb-4">
               Direct Contact
-            </h3>
+            </h2>
             <div className="space-y-3 text-xs">
               <a
                 href={`tel:${COMPANY_DETAILS.phoneTel}`}
@@ -126,7 +126,7 @@ export default function Footer() {
             © {new Date().getFullYear()} {COMPANY_DETAILS.name}. All rights reserved. 100% client code ownership.
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link to="/" className="hover:text-[#714B67] text-slate-600 transition-colors">Home</Link>
             <Link to="/about" className="hover:text-[#714B67] text-slate-600 transition-colors">About</Link>
             <Link to="/services" className="hover:text-[#714B67] text-slate-600 transition-colors">Services</Link>
