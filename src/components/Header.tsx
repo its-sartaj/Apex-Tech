@@ -354,28 +354,8 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             </Link>
           </nav>
 
-          {/* Right Action buttons */}
-          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <a
-              id="header-phone-btn"
-              href={`tel:${COMPANY_DETAILS.phoneTel}`}
-              className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all hover:scale-[1.03] active:scale-[0.97] border border-slate-200 whitespace-nowrap"
-              title="Direct Call to Apex Tech"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#017E84]" />
-              <span className="font-mono tracking-tight">{COMPANY_DETAILS.phone}</span>
-            </a>
-
-            <a
-              id="header-email-btn"
-              href={`mailto:${COMPANY_DETAILS.email}`}
-              className="hidden xl:inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all hover:scale-[1.03] active:scale-[0.97] border border-slate-200 whitespace-nowrap"
-              title="Send email to Apex Tech"
-            >
-              <Mail className="w-3.5 h-3.5 text-[#017E84]" />
-              <span>{COMPANY_DETAILS.email}</span>
-            </a>
-
+          {/* Right Action button */}
+          <div className="hidden lg:flex items-center shrink-0">
             <button
               id="header-start-project-btn"
               onClick={() => onOpenConsultation()}
