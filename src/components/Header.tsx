@@ -171,8 +171,8 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
               </div>
 
               {openDropdown === 'services' && (
-                <div className="absolute left-0 top-full pt-2 w-80 z-50">
-                  <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 max-h-[70vh] overflow-y-auto">
+                <div className="absolute left-0 top-full pt-2 w-80 max-w-[calc(100vw-32px)] z-50">
+                  <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 max-h-[70vh] overflow-y-auto overflow-x-hidden">
                     <Link
                       to="/services"
                       className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors mb-1 border-b border-slate-100 ${
@@ -272,8 +272,8 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
               </div>
 
               {openDropdown === 'work' && (
-                <div className="absolute left-0 top-full pt-2 w-80 z-50">
-                  <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 max-h-[70vh] overflow-y-auto">
+                <div className="absolute right-0 left-auto top-full pt-2 w-80 max-w-[calc(100vw-32px)] z-50">
+                  <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl p-2 max-h-[70vh] overflow-y-auto overflow-x-hidden">
                     <Link
                       to="/work"
                       className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors mb-1 border-b border-slate-100 ${
@@ -301,11 +301,11 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
                                 : 'text-slate-800 hover:bg-slate-50 hover:text-[#714B67]'
                             }`}
                           >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-sm font-bold leading-snug">
+                            <div className="flex items-start justify-between gap-2 min-w-0">
+                              <span className="text-sm font-bold leading-snug min-w-0 break-words">
                                 {project.client}
                               </span>
-                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">
+                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0 whitespace-nowrap">
                                 {CATEGORY_LABEL[project.category] || project.category}
                               </span>
                             </div>

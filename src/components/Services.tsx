@@ -34,9 +34,6 @@ export default function Services({ onSelectService }: ServicesProps) {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl mb-14"
         >
-          <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] mb-3 block">
-            What We Do
-          </span>
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-slate-900 tracking-tight">
             Four disciplines, one integrated team.
           </h1>

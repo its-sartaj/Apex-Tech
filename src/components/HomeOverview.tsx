@@ -75,9 +75,6 @@ export default function HomeOverview() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         <div>
           <div className="max-w-2xl mb-12">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] mb-2.5 block">
-              Explore Apex Tech
-            </span>
             <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
               Dedicated pages for every part of our studio.
             </h2>

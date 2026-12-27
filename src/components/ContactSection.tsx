@@ -204,7 +204,7 @@ Message: ${message || 'I would like to discuss a new digital project with your t
   };
 
   return (
-    <section id="contact" className="py-20 bg-white relative overflow-hidden">
+    <section id="contact" className="pt-16 sm:pt-20 pb-28 sm:pb-24 bg-white relative overflow-hidden">
       {/* Ambient background glow */}
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-[#714B67]/5 rounded-full blur-3xl pointer-events-none -z-10" />
 

@@ -10,6 +10,7 @@ interface FloatingContactBarProps {
 
 export default function FloatingContactBar({ onOpenConsultation }: FloatingContactBarProps) {
   const { pathname } = useLocation();
+  const isContactPage = pathname.replace(/\/+$/, '') === '/contact';
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const [isOverFooter, setIsOverFooter] = useState(false);
@@ -37,7 +38,7 @@ export default function FloatingContactBar({ onOpenConsultation }: FloatingConta
 
   return (
     <AnimatePresence>
-      {isVisible && !isDismissed && !isOverFooter && (
+      {isVisible && !isDismissed && !isOverFooter && !isContactPage && (
         <motion.aside
           initial={{ opacity: 0, y: 30, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}

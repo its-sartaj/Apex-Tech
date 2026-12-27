@@ -47,8 +47,14 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const submitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Field validation and shake state
+  // Field validation, touched, and shake state
   const [errors, setErrors] = useState<ModalErrors>({});
+  const [touched, setTouched] = useState<{ name: boolean; email: boolean; phone: boolean }>({
+    name: false,
+    email: false,
+    phone: false,
+  });
+  const [submitAttempted, setSubmitAttempted] = useState(false);
   const [shakeKeys, setShakeKeys] = useState<{ [key: string]: number }>({
     name: 0,
     email: 0,
@@ -62,15 +68,21 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
     }
   }, [defaultService]);
 
-  // Reset transient submission/validation state when modal closes so reopening starts fresh
+  // Reset all form values, touched states, and errors whenever modal opens or closes
   useEffect(() => {
-    if (!isOpen) {
-      setSubmitted(false);
-      setIsSubmitting(false);
-      setSubmitError(null);
-      setErrors({});
-    }
-  }, [isOpen]);
+    setName('');
+    setEmail('');
+    setPhone('');
+    setNotes('');
+    setService(resolveServiceTitle(defaultService));
+    setSubmitted(false);
+    setIsSubmitting(false);
+    setSubmitError(null);
+    setErrors({});
+    setTouched({ name: false, email: false, phone: false });
+    setSubmitAttempted(false);
+    setShakeKeys({ name: 0, email: 0, phone: 0 });
+  }, [isOpen, defaultService]);
 
   // Cleanup pending submit timer on unmount
   useEffect(() => {
@@ -102,32 +114,46 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
     };
   }, [isOpen, onClose]);
 
+  const validateField = (field: 'name' | 'email' | 'phone', value: string): string | undefined => {
+    if (field === 'name') {
+      if (!value.trim()) return 'Please enter your full name';
+      if (value.trim().length < 2) return 'Name must be at least 2 characters';
+      return undefined;
+    }
+    if (field === 'email') {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!value.trim()) return 'Please enter your email address';
+      if (!emailRegex.test(value.trim())) return 'Please enter a valid email (e.g. you@company.com)';
+      return undefined;
+    }
+    if (field === 'phone') {
+      if (value.trim() && value.trim().replace(/\D/g, '').length < 7) {
+        return 'Please enter a valid phone number (min 7 digits)';
+      }
+      return undefined;
+    }
+    return undefined;
+  };
+
   const validateForm = (): boolean => {
     const newErrors: ModalErrors = {};
     const newShakeKeys = { ...shakeKeys };
 
-    // Validate Name
-    if (!name.trim()) {
-      newErrors.name = 'Please enter your full name';
-      newShakeKeys.name = (newShakeKeys.name || 0) + 1;
-    } else if (name.trim().length < 2) {
-      newErrors.name = 'Name must be at least 2 characters';
+    const nameErr = validateField('name', name);
+    if (nameErr) {
+      newErrors.name = nameErr;
       newShakeKeys.name = (newShakeKeys.name || 0) + 1;
     }
 
-    // Validate Email
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email.trim()) {
-      newErrors.email = 'Please enter your email address';
-      newShakeKeys.email = (newShakeKeys.email || 0) + 1;
-    } else if (!emailRegex.test(email.trim())) {
-      newErrors.email = 'Please enter a valid email (e.g. you@company.com)';
+    const emailErr = validateField('email', email);
+    if (emailErr) {
+      newErrors.email = emailErr;
       newShakeKeys.email = (newShakeKeys.email || 0) + 1;
     }
 
-    // Validate Phone (optional, but checked if filled)
-    if (phone.trim() && phone.trim().replace(/\D/g, '').length < 7) {
-      newErrors.phone = 'Please enter a valid phone number (min 7 digits)';
+    const phoneErr = validateField('phone', phone);
+    if (phoneErr) {
+      newErrors.phone = phoneErr;
       newShakeKeys.phone = (newShakeKeys.phone || 0) + 1;
     }
 
@@ -137,30 +163,42 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleBlur = (field: 'name' | 'email' | 'phone', value: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+    const err = validateField(field, value);
+    setErrors((prev) => ({ ...prev, [field]: err }));
+  };
+
   const handleNameChange = (val: string) => {
     setName(val);
-    if (errors.name) {
-      setErrors((prev) => ({ ...prev, name: undefined }));
+    if (touched.name || submitAttempted) {
+      setErrors((prev) => ({ ...prev, name: validateField('name', val) }));
     }
   };
 
   const handleEmailChange = (val: string) => {
     setEmail(val);
-    if (errors.email) {
-      setErrors((prev) => ({ ...prev, email: undefined }));
+    if (touched.email || submitAttempted) {
+      setErrors((prev) => ({ ...prev, email: validateField('email', val) }));
     }
   };
 
   const handlePhoneChange = (val: string) => {
     setPhone(val);
-    if (errors.phone) {
-      setErrors((prev) => ({ ...prev, phone: undefined }));
+    if (touched.phone || submitAttempted) {
+      setErrors((prev) => ({ ...prev, phone: validateField('phone', val) }));
     }
   };
+
+  const showNameError = (touched.name || submitAttempted) && Boolean(errors.name);
+  const showEmailError = (touched.email || submitAttempted) && Boolean(errors.email);
+  const showPhoneError = (touched.phone || submitAttempted) && Boolean(errors.phone);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
+    setSubmitAttempted(true);
+    setTouched({ name: true, email: true, phone: true });
     const isValid = validateForm();
     if (!isValid) return;
 
@@ -347,14 +385,15 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
                       placeholder="e.g. Johnathan Smith"
                       value={name}
                       onChange={(e) => handleNameChange(e.target.value)}
+                      onBlur={(e) => handleBlur('name', e.target.value)}
                       className={`w-full px-3.5 py-2.5 sm:py-3 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all duration-200 ${
-                        errors.name
+                        showNameError
                           ? 'bg-rose-50 border-2 border-rose-500 focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20'
                           : 'bg-slate-50 border border-slate-300 focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67]'
                       }`}
                     />
                     <AnimatePresence>
-                      {errors.name && (
+                      {showNameError && (
                         <motion.div
                           initial={{ opacity: 0, y: -4, height: 0 }}
                           animate={{ opacity: 1, y: 0, height: 'auto' }}
@@ -388,14 +427,15 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
                         placeholder="john@company.com"
                         value={email}
                         onChange={(e) => handleEmailChange(e.target.value)}
+                        onBlur={(e) => handleBlur('email', e.target.value)}
                         className={`w-full px-3.5 py-2.5 sm:py-3 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all duration-200 ${
-                          errors.email
+                          showEmailError
                             ? 'bg-rose-50 border-2 border-rose-500 focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20'
                             : 'bg-slate-50 border border-slate-300 focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67]'
                         }`}
                       />
                       <AnimatePresence>
-                        {errors.email && (
+                        {showEmailError && (
                           <motion.div
                             initial={{ opacity: 0, y: -4, height: 0 }}
                             animate={{ opacity: 1, y: 0, height: 'auto' }}
@@ -427,14 +467,15 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
                         placeholder="+91 7979968347"
                         value={phone}
                         onChange={(e) => handlePhoneChange(e.target.value)}
+                        onBlur={(e) => handleBlur('phone', e.target.value)}
                         className={`w-full px-3.5 py-2.5 sm:py-3 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none transition-all duration-200 ${
-                          errors.phone
+                          showPhoneError
                             ? 'bg-rose-50 border-2 border-rose-500 focus:border-rose-600 focus:ring-2 focus:ring-rose-500/20'
                             : 'bg-slate-50 border border-slate-300 focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67]'
                         }`}
                       />
                       <AnimatePresence>
-                        {errors.phone && (
+                        {showPhoneError && (
                           <motion.div
                             initial={{ opacity: 0, y: -4, height: 0 }}
                             animate={{ opacity: 1, y: 0, height: 'auto' }}
