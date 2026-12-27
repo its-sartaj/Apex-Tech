@@ -1,7 +1,7 @@
 [
   {
     "id": "retail-storefront",
-    "slug": "velvet-oak",
+    "slug": "velvet-oak-lifestyle",
     "title": "Modern E-Commerce Storefront & Website Builder",
     "client": "Velvet & Oak Lifestyle",
     "category": "web",
@@ -27,7 +27,7 @@
   },
   {
     "id": "fitness-studio",
-    "slug": "pulse-wellness",
+    "slug": "pulse-wellness-network",
     "title": "SaaS Platform & Responsive Web Application",
     "client": "Pulse Wellness Network",
     "category": "web",
@@ -53,7 +53,7 @@
   },
   {
     "id": "seo-growth",
-    "slug": "credence-wealth",
+    "slug": "credence-wealth-advisory",
     "title": "Business Enterprise Portal & SEO Optimization",
     "client": "Credence Wealth Advisory",
     "category": "seo",
@@ -105,7 +105,7 @@
   },
   {
     "id": "healthcare-clinic",
-    "slug": "aura-skin-wellness",
+    "slug": "aura-skin-wellness-clinic",
     "title": "Medical Practice & Aesthetic Clinic Web Portal",
     "client": "Aura Skin & Wellness Clinic",
     "category": "web",
@@ -131,7 +131,7 @@
   },
   {
     "id": "saas-landing",
-    "slug": "vortex-analytics",
+    "slug": "vortex-analytics-apps",
     "title": "All-in-One Cloud Management Suite & Website",
     "client": "Vortex Analytics & Apps",
     "category": "uiux",

@@ -4,8 +4,6 @@ import { motion } from 'motion/react';
 import {
   ArrowLeft,
   ArrowRight,
-  ChevronRight,
-  Home,
   Layers,
   Target,
   Lightbulb,
@@ -15,6 +13,7 @@ import {
 } from 'lucide-react';
 import { CASE_STUDIES, COMPANY_DETAILS, getProjectBySlug } from '../data';
 import NotFound from './NotFound';
+import PageBanner from './PageBanner';
 
 const CATEGORY_LABELS: Record<string, string> = {
   web: 'Websites',
@@ -57,25 +56,13 @@ export default function CaseStudyDetail() {
 
   return (
     <div className="bg-white">
-      {/* Breadcrumb Bar */}
-      <div className="pt-24 sm:pt-28 pb-4 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link to="/" className="inline-flex items-center gap-1 hover:text-[#714B67] transition-colors">
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-            <Link to="/work" className="hover:text-[#714B67] transition-colors">
-              Work
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-            <span className="text-[#714B67] font-bold" aria-current="page">
-              {project.title}
-            </span>
-          </nav>
-        </div>
-      </div>
+      {/* Consistent Banner & Breadcrumb: Home > Work > [Client Name] */}
+      <PageBanner
+        items={[
+          { label: 'Work', to: '/work' },
+          { label: project.client },
+        ]}
+      />
 
       {/* Hero Section */}
       <section className="py-12 sm:py-16 bg-gradient-to-b from-slate-50/80 to-white">

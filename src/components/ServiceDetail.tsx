@@ -13,8 +13,6 @@ import {
   ArrowUpRight,
   Clock,
   Award,
-  Home,
-  ChevronRight,
   Phone,
 } from 'lucide-react';
 import {
@@ -25,6 +23,7 @@ import {
   getProjectsBySlugs,
 } from '../data';
 import NotFound from './NotFound';
+import PageBanner from './PageBanner';
 
 function getServiceIcon(name: string) {
   switch (name) {
@@ -69,25 +68,13 @@ export default function ServiceDetail() {
 
   return (
     <div className="bg-white">
-      {/* Breadcrumb Bar */}
-      <div className="pt-24 sm:pt-28 pb-4 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
-            <Link to="/" className="inline-flex items-center gap-1 hover:text-[#714B67] transition-colors">
-              <Home className="w-3.5 h-3.5" />
-              <span>Home</span>
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-            <Link to="/services" className="hover:text-[#714B67] transition-colors">
-              Services
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-            <span className="text-[#714B67] font-bold" aria-current="page">
-              {service.title}
-            </span>
-          </nav>
-        </div>
-      </div>
+      {/* Consistent Banner & Breadcrumb: Home > Services > [Service Name] */}
+      <PageBanner
+        items={[
+          { label: 'Services', to: '/services' },
+          { label: service.title },
+        ]}
+      />
 
       {/* Hero Section */}
       <section className="py-14 sm:py-20 bg-gradient-to-b from-slate-50/80 to-white relative overflow-hidden">

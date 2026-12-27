@@ -19,8 +19,8 @@ const mountApp = () => {
 
 if (typeof window !== 'undefined') {
   const rootEl = document.getElementById('root');
-  const hasPrerenderedShell = Boolean(rootEl && rootEl.children.length > 0);
-  if (hasPrerenderedShell && 'requestIdleCallback' in window) {
+  const hasPrerenderedHero = Boolean(rootEl && rootEl.querySelector('#hero-section'));
+  if (hasPrerenderedHero && 'requestIdleCallback' in window) {
     requestIdleCallback(mountApp, { timeout: 1200 });
   } else {
     mountApp();

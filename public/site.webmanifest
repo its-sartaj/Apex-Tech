@@ -2,24 +2,24 @@
   "name": "Apex Tech | Web Development, UI/UX & SEO",
   "short_name": "Apex Tech",
   "description": "Apex Tech is a premier digital agency offering modern web development, UI/UX design systems, technical SEO, and conversion-focused digital marketing.",
-  "start_url": "./",
+  "start_url": "/Apex-Tech/",
   "display": "standalone",
   "background_color": "#090d16",
   "theme_color": "#090d16",
   "icons": [
     {
-      "src": "./favicon.svg?v=2",
+      "src": "/Apex-Tech/favicon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
     },
     {
-      "src": "./favicon-32x32.png?v=2",
+      "src": "/Apex-Tech/favicon-32x32.png?v=2",
       "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "./apple-touch-icon.png?v=2",
+      "src": "/Apex-Tech/apple-touch-icon.png?v=2",
       "sizes": "180x180",
       "type": "image/png"
     }

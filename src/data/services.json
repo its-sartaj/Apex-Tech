@@ -19,7 +19,7 @@
     "deliverables": ["Production-ready website files", "Complete source code repository", "Clean documentation", "30-day post-launch warranty"],
     "timeline": "1 – 3 Weeks",
     "popularFor": "Business Websites, Landing Pages, Portfolios, Brand Showcases",
-    "relatedProjectSlugs": ["velvet-oak", "pulse-wellness", "aura-skin-wellness"]
+    "relatedProjectSlugs": ["velvet-oak-lifestyle", "pulse-wellness-network", "aura-skin-wellness-clinic"]
   },
   {
     "id": "ui-ux-design",
@@ -41,11 +41,11 @@
     "deliverables": ["Complete Figma design file", "Exported SVG/PNG asset library", "Typography & color tokens guide", "Interactive prototype link"],
     "timeline": "1 – 2 Weeks",
     "popularFor": "Startups, Rebranding, Product Redesigns, Landing Pages",
-    "relatedProjectSlugs": ["studio-apex-architects", "vortex-analytics"]
+    "relatedProjectSlugs": ["studio-apex-architects", "vortex-analytics-apps"]
   },
   {
     "id": "seo-search",
-    "slug": "technical-seo-speed-optimization",
+    "slug": "technical-seo-speed",
     "title": "Technical SEO & Speed Optimization",
     "seoTitle": "Technical SEO & Speed Optimization | Apex Tech",
     "seoDescription": "On-page technical SEO, Schema.org JSON-LD markup, Core Web Vitals speed tuning, and Google Search Console setup designed to rank higher on Google.",
@@ -63,11 +63,11 @@
     "deliverables": ["SEO audit & speed optimization report", "Live structured schema integration", "Google Search Console verification", "Ranking recommendations roadmap"],
     "timeline": "1 – 2 Weeks (Foundation Setup)",
     "popularFor": "Local Businesses, Professional Services, Brand Websites",
-    "relatedProjectSlugs": ["credence-wealth", "aura-skin-wellness"]
+    "relatedProjectSlugs": ["credence-wealth-advisory", "aura-skin-wellness-clinic"]
   },
   {
     "id": "digital-marketing",
-    "slug": "conversion-landing-pages-growth",
+    "slug": "conversion-landing-pages",
     "title": "Conversion Landing Pages & Growth",
     "seoTitle": "Conversion Landing Pages & Growth | Apex Tech",
     "seoDescription": "High-converting campaign landing pages and CRO optimization with GA4 tracking and frictionless lead capture engineered to turn visitors into client leads.",
@@ -85,6 +85,6 @@
     "deliverables": ["Custom high-converting landing page", "Analytics & conversion tracking setup", "Mobile-optimized layout", "Direct lead capture connections"],
     "timeline": "1 – 2 Weeks",
     "popularFor": "Ad Campaigns, Product Launches, Service Inquiries",
-    "relatedProjectSlugs": ["velvet-oak", "vortex-analytics"]
+    "relatedProjectSlugs": ["velvet-oak-lifestyle", "vortex-analytics-apps"]
   }
 ]

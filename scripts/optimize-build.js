@@ -92,10 +92,11 @@ function createSubpageHtml(template, route) {
   const image = escapeHtml(route.image || DEFAULT_OG_IMAGE);
 
   let out = template;
-  // Clear pre-rendered Home Hero shell inside <div id="root">...</div> so subpages mount cleanly
+  // Inject clean subtle grey skeleton placeholder inside <div id="root"> so direct URL loads look polished immediately
+  const staticSkeleton = `<div id="root"><div style="min-height:100vh;background:#ffffff"><div style="height:72px;border-bottom:1px solid #f1f5f9;background:#ffffff"></div><div style="padding:28px 24px 16px;background:#f8fafc;border-bottom:1px solid #e2e8f0"><div style="max-width:80rem;margin:0 auto;display:flex;gap:10px;align-items:center"><div style="height:14px;width:56px;border-radius:6px;background:#e2e8f0"></div><div style="height:14px;width:120px;border-radius:6px;background:#cbd5e1"></div></div></div><div style="max-width:80rem;margin:0 auto;padding:56px 24px"><div style="height:40px;width:min(520px,85%);border-radius:14px;background:#e2e8f0;margin-bottom:16px"></div><div style="height:18px;width:min(680px,95%);border-radius:8px;background:#f1f5f9;margin-bottom:44px"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px"><div style="height:260px;border-radius:24px;background:#f8fafc;border:1px solid #e2e8f0"></div><div style="height:260px;border-radius:24px;background:#f8fafc;border:1px solid #e2e8f0"></div><div style="height:260px;border-radius:24px;background:#f8fafc;border:1px solid #e2e8f0"></div></div></div></div></div>\n    `;
   out = out.replace(
     /<div id="root">[\s\S]*?<\/div>\s*(?=<script\b)/i,
-    '<div id="root"></div>\n    '
+    staticSkeleton
   );
 
   // Update <title>

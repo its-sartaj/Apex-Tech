@@ -1,10 +1,11 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { Routes, Route, Link, Navigate, useLocation } from 'react-router-dom';
-import { ChevronRight, Home } from 'lucide-react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import HomeOverview from './components/HomeOverview';
 import LazySection from './components/LazySection';
+import PageBanner from './components/PageBanner';
+import PageSkeleton from './components/PageSkeleton';
 import { SERVICES } from './data';
 
 // Lazy-load page components to keep initial bundle lean and fast
@@ -60,36 +61,6 @@ const ROUTE_SEO: Record<string, { title: string; description: string }> = {
   },
 };
 
-function PageFallback() {
-  return (
-    <div className="min-h-[60vh] w-full flex items-center justify-center">
-      <div
-        className="w-8 h-8 rounded-full border-2 border-[#714B67] border-t-transparent animate-spin"
-        aria-label="Loading page"
-      />
-    </div>
-  );
-}
-
-function Breadcrumb({ label }: { label: string }) {
-  return (
-    <div className="pt-24 sm:pt-28 pb-4 bg-white border-b border-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-          <Link to="/" className="inline-flex items-center gap-1 hover:text-[#714B67] transition-colors">
-            <Home className="w-3.5 h-3.5" />
-            <span>Home</span>
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
-          <span className="text-[#714B67] font-bold" aria-current="page">
-            {label}
-          </span>
-        </nav>
-      </div>
-    </div>
-  );
-}
-
 function ScrollAndMetaManager() {
   const { pathname } = useLocation();
 
@@ -127,12 +98,12 @@ export default function App() {
     <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-[#714B67] selection:text-white">
       <ScrollAndMetaManager />
 
-      {/* Primary Navigation Header */}
+      {/* Primary Navigation Header with Expandable Submenus */}
       <Header onOpenConsultation={handleOpenConsultation} />
 
-      {/* Main Content Area — Renders the Active Clean URL Page */}
+      {/* Main Content Area — Instant Client-Side Switching with Subtle Skeleton Fallback */}
       <main className="flex-1">
-        <Suspense fallback={<PageFallback />}>
+        <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route
               path="/"
@@ -147,59 +118,95 @@ export default function App() {
               path="/services"
               element={
                 <>
-                  <Breadcrumb label="Services" />
+                  <PageBanner items={[{ label: 'Services' }]} />
                   <Services onSelectService={handleOpenConsultation} />
                 </>
               }
             />
+            {/* Legacy service slug redirects */}
+            <Route
+              path="/services/technical-seo-speed-optimization"
+              element={<Navigate to="/services/technical-seo-speed" replace />}
+            />
+            <Route
+              path="/services/conversion-landing-pages-growth"
+              element={<Navigate to="/services/conversion-landing-pages" replace />}
+            />
             <Route path="/services/:slug" element={<ServiceDetail />} />
+
             <Route
               path="/process"
               element={
                 <>
-                  <Breadcrumb label="Process" />
+                  <PageBanner items={[{ label: 'Process' }]} />
                   <Process />
                 </>
               }
             />
+
             <Route
               path="/work"
               element={
                 <>
-                  <Breadcrumb label="Work" />
+                  <PageBanner items={[{ label: 'Work' }]} />
                   <WorkPortfolio />
                 </>
               }
             />
+            {/* Legacy case study slug redirects */}
+            <Route
+              path="/work/velvet-oak"
+              element={<Navigate to="/work/velvet-oak-lifestyle" replace />}
+            />
+            <Route
+              path="/work/pulse-wellness"
+              element={<Navigate to="/work/pulse-wellness-network" replace />}
+            />
+            <Route
+              path="/work/credence-wealth"
+              element={<Navigate to="/work/credence-wealth-advisory" replace />}
+            />
+            <Route
+              path="/work/aura-skin-wellness"
+              element={<Navigate to="/work/aura-skin-wellness-clinic" replace />}
+            />
+            <Route
+              path="/work/vortex-analytics"
+              element={<Navigate to="/work/vortex-analytics-apps" replace />}
+            />
             <Route path="/work/:slug" element={<CaseStudyDetail />} />
+
             <Route
               path="/reviews"
               element={
                 <>
-                  <Breadcrumb label="Reviews" />
+                  <PageBanner items={[{ label: 'Reviews' }]} />
                   <Testimonials />
                 </>
               }
             />
             <Route path="/testimonials" element={<Navigate to="/reviews" replace />} />
+
             <Route
               path="/faq"
               element={
                 <>
-                  <Breadcrumb label="FAQ" />
+                  <PageBanner items={[{ label: 'FAQ' }]} />
                   <FAQ />
                 </>
               }
             />
+
             <Route
               path="/contact"
               element={
                 <>
-                  <Breadcrumb label="Contact" />
+                  <PageBanner items={[{ label: 'Contact' }]} />
                   <ContactSection preselectedService={selectedServiceForModal} />
                 </>
               }
             />
+
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
