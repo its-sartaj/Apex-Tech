@@ -190,7 +190,7 @@ export default function Process({ onOpenConsultation }: ProcessProps) {
                 Have a hard deadline? We offer expedited sprint lanes.
               </div>
               <button
-                onClick={onOpenConsultation}
+                onClick={() => onOpenConsultation()}
                 className="px-6 py-3 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold transition-colors flex items-center gap-2 shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer"
               >
                 <span>Schedule Ascent Discovery</span>

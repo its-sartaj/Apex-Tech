@@ -7,7 +7,7 @@ export default function Footer() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   return (
-    <footer className="bg-slate-50 text-slate-700 pt-16 pb-12 border-t border-slate-200">
+    <footer id="site-footer" className="bg-slate-50 text-slate-700 pt-16 pb-20 sm:pb-16 border-t border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-200">
           {/* Brand Col */}

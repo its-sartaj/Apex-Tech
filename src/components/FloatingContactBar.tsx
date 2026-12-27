@@ -11,18 +11,31 @@ interface FloatingContactBarProps {
 export default function FloatingContactBar({ onOpenConsultation }: FloatingContactBarProps) {
   const [isVisible, setIsVisible] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
+  const [isOverFooter, setIsOverFooter] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsVisible(window.scrollY > 350);
+      const footer = document.querySelector('footer');
+      if (footer) {
+        const rect = footer.getBoundingClientRect();
+        setIsOverFooter(rect.top < window.innerHeight - 16);
+      } else {
+        setIsOverFooter(false);
+      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   return (
     <AnimatePresence>
-      {isVisible && !isDismissed && (
+      {isVisible && !isDismissed && !isOverFooter && (
         <motion.aside
           initial={{ opacity: 0, y: 30, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -87,7 +100,7 @@ export default function FloatingContactBar({ onOpenConsultation }: FloatingConta
             <motion.button
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
-              onClick={onOpenConsultation}
+              onClick={() => onOpenConsultation()}
               className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold transition-colors shadow-sm cursor-pointer"
             >
               <span>Get Proposal</span>

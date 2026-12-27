@@ -125,7 +125,7 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <button
                 id="hero-primary-cta"
-                onClick={onOpenConsultation}
+                onClick={() => onOpenConsultation()}
                 className="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white text-base font-bold transition-all shadow-[0_4px_16px_rgba(113,75,103,0.35)] relative overflow-hidden group hover:scale-[1.03] active:scale-[0.97] cursor-pointer"
               >
                 <span className="relative z-10">Start a project</span>
@@ -197,7 +197,7 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
             >
               {/* Header inside stage */}
               <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-2">
-                <Logo size="sm" subtitleText="Engineering Lab" />
+                <Logo size="sm" subtitleText="Engineering Lab" theme="dark" />
                 <span className="text-[10px] font-bold tracking-widest uppercase text-white/80 bg-white/5 px-2.5 py-1 rounded-full border border-white/10 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#017E84]" />
                   <span>Apex Core v4.8</span>

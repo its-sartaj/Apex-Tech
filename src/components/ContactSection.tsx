@@ -1,4 +1,4 @@
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Phone, Mail, MessageSquare, Send, CheckCircle2, Copy, Check, Clock, Sparkles, AlertCircle } from 'lucide-react';
 import { COMPANY_DETAILS, SERVICES } from '../data';
@@ -19,7 +19,17 @@ export default function ContactSection({ preselectedService }: ContactSectionPro
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [service, setService] = useState(preselectedService || 'Web Development');
+  const [service, setService] = useState(
+    typeof preselectedService === 'string' && preselectedService.trim()
+      ? preselectedService.trim()
+      : SERVICES[0].title
+  );
+
+  useEffect(() => {
+    if (typeof preselectedService === 'string' && preselectedService.trim()) {
+      setService(preselectedService.trim());
+    }
+  }, [preselectedService]);
   const [projectScope, setProjectScope] = useState('Full Platform Build');
   const [message, setMessage] = useState('');
   const [isSubmitted, setIsSubmitted] = useState(false);

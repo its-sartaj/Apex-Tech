@@ -1,4 +1,5 @@
 import { useState, lazy, Suspense } from 'react';
+import { SERVICES } from './data';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import SectionDivider from './components/SectionDivider';
@@ -18,11 +19,11 @@ const BackToTop = lazy(() => import('./components/BackToTop'));
 
 export default function App() {
   const [consultationOpen, setConsultationOpen] = useState(false);
-  const [selectedServiceForModal, setSelectedServiceForModal] = useState<string>('Web Development');
+  const [selectedServiceForModal, setSelectedServiceForModal] = useState<string>(SERVICES[0].title);
 
   const handleOpenConsultation = (serviceName?: string) => {
-    if (serviceName) {
-      setSelectedServiceForModal(serviceName);
+    if (typeof serviceName === 'string' && serviceName.trim()) {
+      setSelectedServiceForModal(serviceName.trim());
     }
     setConsultationOpen(true);
   };

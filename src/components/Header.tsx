@@ -80,7 +80,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             {/* Primary CTA */}
             <button
               id="header-start-project-btn"
-              onClick={onOpenConsultation}
+              onClick={() => onOpenConsultation()}
               className="inline-flex items-center gap-2 bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold px-4 py-2.5 rounded-full transition-all hover:scale-[1.03] active:scale-[0.97] shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer"
             >
               <span>Start a project</span>

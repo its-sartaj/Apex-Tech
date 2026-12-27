@@ -11,6 +11,7 @@ import { ArrowUp } from 'lucide-react';
  */
 export default function BackToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isOverFooter, setIsOverFooter] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -26,12 +27,25 @@ export default function BackToTop() {
 
       // Appear once scrolled past the Hero section (~500px)
       setIsVisible(currentScrollY > 500);
+
+      // Hide when footer enters viewport so it never overlaps footer content
+      const footer = document.querySelector('footer');
+      if (footer) {
+        const rect = footer.getBoundingClientRect();
+        setIsOverFooter(rect.top < window.innerHeight - 16);
+      } else {
+        setIsOverFooter(false);
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
     handleScroll(); // Initial check
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -48,7 +62,7 @@ export default function BackToTop() {
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible && !isOverFooter && (
         <motion.div
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

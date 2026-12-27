@@ -58,9 +58,9 @@ export default function FAQ({ onOpenConsultation }: FAQProps) {
         </motion.div>
 
         {/* Filter Controls: Categories & Search */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-10">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10">
           {/* Category Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 w-full md:w-auto scrollbar-none">
+          <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
             {categories.map((cat) => (
               <button
                 key={cat}
@@ -77,7 +77,7 @@ export default function FAQ({ onOpenConsultation }: FAQProps) {
           </div>
 
           {/* Search Input */}
-          <div className="relative w-full md:w-72">
+          <div className="relative w-full lg:w-72 shrink-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
@@ -262,7 +262,7 @@ export default function FAQ({ onOpenConsultation }: FAQProps) {
             {onOpenConsultation && (
               <button
                 id="faq-book-call-btn"
-                onClick={onOpenConsultation}
+                onClick={() => onOpenConsultation()}
                 className="w-full py-3 rounded-xl bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold transition-colors flex items-center justify-center gap-2 shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer"
               >
                 <span>Book 20-Min Discovery Call</span>

@@ -17,11 +17,29 @@ interface ModalErrors {
   phone?: string;
 }
 
+const VALID_SERVICES = [
+  ...SERVICES.map((s) => s.title),
+  'Complete Digital Studio Overhaul',
+];
+
+function resolveServiceTitle(value: unknown): string {
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed && VALID_SERVICES.includes(trimmed)) {
+      return trimmed;
+    }
+    if (trimmed === 'Web Development') {
+      return SERVICES[0].title;
+    }
+  }
+  return SERVICES[0].title;
+}
+
 export default function ConsultationModal({ isOpen, onClose, defaultService }: ConsultationModalProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [service, setService] = useState(defaultService || 'Web Development');
+  const [service, setService] = useState(() => resolveServiceTitle(defaultService));
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -38,8 +56,8 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
 
   // Sync default service when changed
   useEffect(() => {
-    if (defaultService) {
-      setService(defaultService);
+    if (typeof defaultService === 'string' && defaultService.trim()) {
+      setService(resolveServiceTitle(defaultService));
     }
   }, [defaultService]);
 
@@ -128,12 +146,13 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
 
     setIsSubmitting(true);
     try {
+      const safeService = resolveServiceTitle(service);
       saveInquiry({
         type: 'consultation_modal',
         name,
         email,
         phone,
-        service,
+        service: safeService,
         scope: 'Direct Discovery',
         message: notes,
       });
@@ -150,9 +169,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
   };
 
   const getWhatsAppQuickUrl = () => {
+    const safeService = resolveServiceTitle(service);
     const text = `Hi Apex Tech Team! I want to start a project.
 Name: ${name || 'Prospective Client'}
-Service: ${service}
+Service: ${safeService}
 Phone: ${phone || 'Not provided'}
 Email: ${email || 'Not provided'}
 Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
@@ -188,10 +208,10 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
               stiffness: 320,
               mass: 0.8,
             }}
-            className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[90vh] sm:max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 relative z-10 overflow-hidden"
+            className="bg-white text-slate-900 rounded-3xl max-w-lg w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 relative z-10 overflow-hidden"
           >
             {/* 1. FIXED MODAL HEADER (Always Visible at Top) */}
-            <div className="px-5 py-4 sm:px-6 sm:py-4.5 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white z-20">
+            <div className="px-5 py-3.5 sm:px-6 sm:py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white z-20">
               <Logo size="sm" subtitleText="Project Intake" />
 
               <div className="flex items-center gap-2">
@@ -234,7 +254,7 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
                     Project Request Received!
                   </h3>
                   <p className="text-sm text-slate-600 mt-2 leading-relaxed max-w-sm mx-auto">
-                    Thank you, <strong className="text-slate-900">{name || 'Client'}</strong>. Our lead architect will review your <span className="text-[#017E84] font-semibold">{service}</span> requirements and connect with you within 2 hours.
+                    Thank you, <strong className="text-slate-900">{name || 'Client'}</strong>. Our lead architect will review your <span className="text-[#017E84] font-semibold">{resolveServiceTitle(service)}</span> requirements and connect with you within 2 hours.
                   </p>
                 </div>
 
@@ -269,10 +289,10 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
             ) : (
               /* Main Intake Form with Wrapped Form Architecture */
               <form onSubmit={handleSubmit} noValidate className="flex flex-col flex-1 min-h-0 overflow-hidden">
-                {/* Scrollable Form Body with Smooth Touch Drag */}
+                {/* Scrollable Form Body with Smooth Touch Drag & Generous Bottom Padding */}
                 <div
                   ref={scrollContainerRef}
-                  className="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-4 sm:space-y-4.5 overscroll-contain scroll-smooth"
+                  className="flex-1 overflow-y-auto px-5 sm:px-7 pt-4 pb-8 space-y-3.5 sm:space-y-4 overscroll-contain scroll-smooth"
                 >
                   <div className="mb-2">
                     <h3 id="modal-project-title" className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 tracking-tight">
@@ -410,16 +430,16 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
                   </div>
 
                   {/* 3. Service Discipline Selection */}
-                  <div>
+                  <div className="scroll-mb-10">
                     <label htmlFor="modal-service" className="text-[11px] font-bold uppercase tracking-wider text-slate-800 block mb-1">
                       Project Service Required
                     </label>
                     <select
                       id="modal-service"
                       name="service"
-                      value={service}
+                      value={resolveServiceTitle(service)}
                       onChange={(e) => setService(e.target.value)}
-                      className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] transition-all cursor-pointer"
+                      className="w-full px-3.5 py-2.5 sm:py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 focus:outline-none focus:border-[#714B67] focus:ring-1 focus:ring-[#714B67] transition-all cursor-pointer scroll-mb-10"
                     >
                       {SERVICES.map((s) => (
                         <option key={s.id} value={s.title} className="bg-white text-slate-900">
@@ -466,14 +486,14 @@ Scope: ${notes || 'Discussing our upcoming digital roadmap.'}`;
                 </div>
 
                 {/* 3. PINNED BOTTOM ACTION FOOTER (ALWAYS VISIBLE & INSTANTLY CLICKABLE) */}
-                <div className="px-5 py-4 sm:px-7 sm:py-4.5 border-t border-slate-200 bg-white/95 backdrop-blur-md shrink-0 flex flex-col gap-2 z-20">
+                <div className="px-5 py-3.5 sm:px-7 sm:py-4 border-t border-slate-200 bg-white shadow-[0_-4px_12px_rgba(15,23,42,0.05)] shrink-0 flex flex-col gap-2 z-20">
                   <motion.button
                     whileHover={{ scale: 1.02, y: -1 }}
                     whileTap={{ scale: 0.98 }}
                     type="submit"
                     id="modal-submit-project-btn"
                     disabled={isSubmitting}
-                    className="w-full py-3.5 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white font-bold text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
+                    className="w-full py-3 rounded-full bg-[#714B67] hover:bg-[#885B7C] text-white font-bold text-xs sm:text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-sm cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span className="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />

@@ -4,6 +4,7 @@ interface LogoProps {
   subtitleText?: string;
   className?: string;
   variant?: 'full' | 'mark-only';
+  theme?: 'light' | 'dark';
 }
 
 /**
@@ -67,7 +68,9 @@ export default function Logo({
   subtitleText = 'Digital Studio',
   className = '',
   variant = 'full',
+  theme = 'light',
 }: LogoProps) {
+  const isDark = theme === 'dark';
   const sizeMap = {
     sm: {
       markSize: 34,
@@ -122,16 +125,28 @@ export default function Logo({
       <div className="flex flex-col justify-center">
         {/* Main Brand Name */}
         <div className="flex items-center gap-1.5 leading-none">
-          <span className={`font-display font-black tracking-tight text-slate-900 ${current.title}`}>
+          <span
+            className={`font-display font-black tracking-tight ${
+              isDark ? 'text-white' : 'text-slate-900'
+            } ${current.title}`}
+          >
             Apex
           </span>
-          <span className={`font-display font-black tracking-tight bg-gradient-to-r from-[#0288D1] via-[#017E84] to-[#714B67] bg-clip-text text-transparent ${current.title}`}>
+          <span
+            className={`font-display font-black tracking-tight bg-gradient-to-r ${
+              isDark
+                ? 'from-[#38BDF8] via-[#2DD4BF] to-[#C496BA]'
+                : 'from-[#0288D1] via-[#017E84] to-[#714B67]'
+            } bg-clip-text text-transparent ${current.title}`}
+          >
             Tech
           </span>
 
           {/* Animated Pulsing Status Beacon (Pure CSS) */}
           <span
-            className={`${current.dot} rounded-full bg-[#017E84] shadow-[0_0_8px_rgba(1,126,132,0.4)] ml-0.5 animate-pulse`}
+            className={`${current.dot} rounded-full ${
+              isDark ? 'bg-[#2DD4BF] shadow-[0_0_8px_rgba(45,212,191,0.5)]' : 'bg-[#017E84] shadow-[0_0_8px_rgba(1,126,132,0.4)]'
+            } ml-0.5 animate-pulse`}
           />
         </div>
 
@@ -139,7 +154,11 @@ export default function Logo({
         {showSubtitle && (
           <div className="flex items-center gap-1.5 mt-1">
             <span
-              className={`uppercase font-bold text-slate-500 group-hover:text-slate-800 transition-colors ${current.subtitle}`}
+              className={`uppercase font-bold transition-colors ${
+                isDark
+                  ? 'text-slate-300 group-hover:text-white'
+                  : 'text-slate-500 group-hover:text-slate-800'
+              } ${current.subtitle}`}
             >
               {subtitleText}
             </span>

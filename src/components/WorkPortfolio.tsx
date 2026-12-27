@@ -31,9 +31,9 @@ export default function WorkPortfolio({ onOpenConsultation }: WorkPortfolioProps
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12"
         >
-          <div className="max-w-2xl">
+          <div className="max-w-xl">
             <span className="text-xs font-bold uppercase tracking-widest text-[#017E84] mb-3 block">
               Featured Case Studies & Work
             </span>
@@ -46,7 +46,7 @@ export default function WorkPortfolio({ onOpenConsultation }: WorkPortfolioProps
           </div>
 
           {/* Filter Pills */}
-          <div role="tablist" aria-label="Filter case studies" className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0">
+          <div role="tablist" aria-label="Filter case studies" className="flex flex-wrap items-center gap-2 lg:justify-end">
             <button
               role="tab"
               aria-selected={activeFilter === 'all'}
@@ -151,7 +151,7 @@ export default function WorkPortfolio({ onOpenConsultation }: WorkPortfolioProps
                   <div className="text-[11px] font-bold uppercase tracking-widest text-[#00BCD4] drop-shadow-sm">
                     {project.client}
                   </div>
-                  <h3 className="font-display font-bold text-lg text-white leading-tight mt-0.5 line-clamp-1 drop-shadow-md">
+                  <h3 className="font-display font-bold text-base sm:text-[17px] text-white leading-snug mt-0.5 drop-shadow-md">
                     {project.title}
                   </h3>
                 </div>
@@ -164,13 +164,13 @@ export default function WorkPortfolio({ onOpenConsultation }: WorkPortfolioProps
                 </p>
 
                 {/* Metrics Highlight */}
-                <div className="grid grid-cols-3 gap-2 p-3 bg-slate-50 rounded-2xl border border-slate-200">
+                <div className="grid grid-cols-3 gap-2 px-2.5 py-3 bg-slate-50 rounded-2xl border border-slate-200">
                   {project.impactMetrics.map((metric) => (
-                    <div key={metric.label} className="text-center">
-                      <div className="font-display font-extrabold text-xs sm:text-sm text-slate-900 leading-tight">
+                    <div key={metric.label} className="text-center min-w-0 flex flex-col justify-between">
+                      <div className="font-display font-extrabold text-xs sm:text-[13px] text-slate-900 leading-tight">
                         {metric.value}
                       </div>
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500 mt-0.5 truncate">
+                      <div className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wide text-slate-500 mt-1 leading-tight break-words">
                         {metric.label}
                       </div>
                     </div>
@@ -221,7 +221,7 @@ export default function WorkPortfolio({ onOpenConsultation }: WorkPortfolioProps
             </p>
           </div>
           <button
-            onClick={onOpenConsultation}
+            onClick={() => onOpenConsultation()}
             className="px-6 py-3.5 bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold rounded-full transition-colors shrink-0 flex items-center gap-2 shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer"
           >
             <span>Discuss Your Project</span>
