@@ -1,11 +1,13 @@
 import { useState, lazy, Suspense } from 'react';
-import { SERVICES } from './data';
+import { ChevronRight, Home } from 'lucide-react';
 import Header from './components/Header';
 import Hero from './components/Hero';
-import SectionDivider from './components/SectionDivider';
+import HomeOverview from './components/HomeOverview';
 import LazySection from './components/LazySection';
+import { SERVICES } from './data';
+import { useRoute, ROUTE_META, getRouteHref } from './router';
 
-// Lazy-load below-the-fold components to drastically minimize initial JS payload and TBT
+// Lazy-load page components to keep initial bundle lean and fast
 const Services = lazy(() => import('./components/Services'));
 const Process = lazy(() => import('./components/Process'));
 const WorkPortfolio = lazy(() => import('./components/WorkPortfolio'));
@@ -17,7 +19,16 @@ const Footer = lazy(() => import('./components/Footer'));
 const FloatingContactBar = lazy(() => import('./components/FloatingContactBar'));
 const BackToTop = lazy(() => import('./components/BackToTop'));
 
+function PageFallback() {
+  return (
+    <div className="min-h-[60vh] w-full flex items-center justify-center">
+      <div className="w-8 h-8 rounded-full border-2 border-[#714B67] border-t-transparent animate-spin" aria-label="Loading page" />
+    </div>
+  );
+}
+
 export default function App() {
+  const { route } = useRoute();
   const [consultationOpen, setConsultationOpen] = useState(false);
   const [selectedServiceForModal, setSelectedServiceForModal] = useState<string>(SERVICES[0].title);
 
@@ -32,54 +43,63 @@ export default function App() {
     setConsultationOpen(false);
   };
 
+  const renderPageContent = () => {
+    if (route === '/') {
+      return (
+        <>
+          <Hero onOpenConsultation={handleOpenConsultation} />
+          <HomeOverview />
+        </>
+      );
+    }
+
+    const currentMeta = ROUTE_META[route];
+
+    return (
+      <>
+        {/* Subpage Breadcrumb Bar */}
+        <div className="pt-24 sm:pt-28 pb-4 bg-white border-b border-slate-100">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+              <a
+                href={getRouteHref('/')}
+                className="inline-flex items-center gap-1 hover:text-[#714B67] transition-colors"
+              >
+                <Home className="w-3.5 h-3.5" />
+                <span>Home</span>
+              </a>
+              <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+              <span className="text-[#714B67] font-bold" aria-current="page">
+                {currentMeta.label}
+              </span>
+            </nav>
+          </div>
+        </div>
+
+        <Suspense fallback={<PageFallback />}>
+          {route === '/services' && <Services onSelectService={handleOpenConsultation} />}
+          {route === '/process' && <Process onOpenConsultation={handleOpenConsultation} />}
+          {route === '/work' && <WorkPortfolio onOpenConsultation={handleOpenConsultation} />}
+          {route === '/reviews' && <Testimonials />}
+          {route === '/faq' && <FAQ onOpenConsultation={handleOpenConsultation} />}
+          {route === '/contact' && <ContactSection preselectedService={selectedServiceForModal} />}
+        </Suspense>
+      </>
+    );
+  };
+
   return (
     <div className="min-h-screen bg-white text-slate-900 flex flex-col selection:bg-[#714B67] selection:text-white">
       {/* Primary Navigation Header */}
-      <Header onOpenConsultation={handleOpenConsultation} />
+      <Header currentRoute={route} onOpenConsultation={handleOpenConsultation} />
 
-      {/* Main Content Sections */}
-      <main className="flex-1 pb-16 md:pb-6">
-        {/* Instant Above-The-Fold Hero Section */}
-        <Hero onOpenConsultation={handleOpenConsultation} />
-        
-        {/* Viewport-triggered below-the-fold content */}
-        <LazySection rootMargin="400px" minHeight="800px">
-          <Suspense fallback={<div className="min-h-[400px] w-full" />}>
-            <div className="content-auto">
-              <SectionDivider showBadge badgeLabel="Core Disciplines" />
-              <Services onSelectService={handleOpenConsultation} />
-            </div>
-            
-            <div className="content-auto">
-              <SectionDivider showBadge badgeLabel="Execution Framework" />
-              <Process onOpenConsultation={handleOpenConsultation} />
-            </div>
-            
-            <div className="content-auto">
-              <SectionDivider showBadge badgeLabel="Selected Works" />
-              <WorkPortfolio onOpenConsultation={handleOpenConsultation} />
-            </div>
-            
-            <div className="content-auto">
-              <SectionDivider showBadge badgeLabel="Verified Results" />
-              <Testimonials />
-            </div>
-            
-            <div className="content-auto">
-              <SectionDivider showBadge badgeLabel="Clarity & FAQ" />
-              <FAQ onOpenConsultation={handleOpenConsultation} />
-            </div>
-            
-            <div className="content-auto">
-              <SectionDivider showBadge badgeLabel="Direct Engagement" />
-              <ContactSection preselectedService={selectedServiceForModal} />
-            </div>
-          </Suspense>
-        </LazySection>
+      {/* Main Content Area — Renders the Active Dedicated Page */}
+      <main className="flex-1">
+        {renderPageContent()}
       </main>
 
-      {/* Below-the-fold non-critical shell elements */}
-      <LazySection rootMargin="400px" minHeight="300px">
+      {/* Persistent Footer & Floating Utilities */}
+      <LazySection rootMargin="300px" minHeight="260px">
         <Suspense fallback={null}>
           <Footer />
           <FloatingContactBar onOpenConsultation={handleOpenConsultation} />

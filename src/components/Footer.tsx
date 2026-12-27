@@ -12,7 +12,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-200">
           {/* Brand Col */}
           <div className="lg:col-span-2 space-y-4">
-            <Logo size="lg" />
+            <a href="#/" className="inline-flex focus:outline-none">
+              <Logo size="lg" />
+            </a>
 
             <p className="text-sm text-slate-600 max-w-sm leading-relaxed font-normal">
               Full-service digital studio specializing in modern web development, UI/UX design systems, technical SEO, and high-conversion digital marketing.
@@ -33,32 +35,32 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
-                <a href="#services" className="hover:text-[#714B67] transition-colors">
+                <a href="#/services" className="hover:text-[#714B67] transition-colors">
                   Modern Web Development
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#714B67] transition-colors">
+                <a href="#/services" className="hover:text-[#714B67] transition-colors">
                   UI/UX &amp; Brand Design
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#714B67] transition-colors">
+                <a href="#/services" className="hover:text-[#714B67] transition-colors">
                   Technical SEO &amp; Speed
                 </a>
               </li>
               <li>
-                <a href="#services" className="hover:text-[#714B67] transition-colors">
+                <a href="#/services" className="hover:text-[#714B67] transition-colors">
                   Conversion Landing Pages
                 </a>
               </li>
               <li>
-                <a href="#testimonials" className="hover:text-[#714B67] transition-colors">
+                <a href="#/reviews" className="hover:text-[#714B67] transition-colors">
                   Verified Client Reviews
                 </a>
               </li>
               <li>
-                <a href="#faq" className="hover:text-[#714B67] transition-colors">
+                <a href="#/faq" className="hover:text-[#714B67] transition-colors">
                   Frequently Asked Questions
                 </a>
               </li>
@@ -72,27 +74,27 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-xs text-slate-600">
               <li>
-                <a href="#process" className="hover:text-[#714B67] transition-colors">
+                <a href="#/process" className="hover:text-[#714B67] transition-colors">
                   01 Discovery &amp; Scope
                 </a>
               </li>
               <li>
-                <a href="#process" className="hover:text-[#714B67] transition-colors">
+                <a href="#/process" className="hover:text-[#714B67] transition-colors">
                   02 Route &amp; UI/UX Design
                 </a>
               </li>
               <li>
-                <a href="#process" className="hover:text-[#714B67] transition-colors">
+                <a href="#/process" className="hover:text-[#714B67] transition-colors">
                   03 Agile Climb &amp; Build
                 </a>
               </li>
               <li>
-                <a href="#process" className="hover:text-[#714B67] transition-colors">
+                <a href="#/process" className="hover:text-[#714B67] transition-colors">
                   04 Summit Launch &amp; Scale
                 </a>
               </li>
               <li>
-                <a href="#work" className="hover:text-[#714B67] transition-colors">
+                <a href="#/work" className="hover:text-[#714B67] transition-colors">
                   Selected Case Studies
                 </a>
               </li>
@@ -141,9 +143,10 @@ export default function Footer() {
           </div>
 
           <div className="flex items-center gap-6">
-            <a href="#services" className="hover:text-[#714B67] text-slate-600 transition-colors">Services</a>
-            <a href="#work" className="hover:text-[#714B67] text-slate-600 transition-colors">Portfolio</a>
-            <a href="#contact" className="hover:text-[#714B67] text-slate-600 transition-colors">Contact</a>
+            <a href="#/" className="hover:text-[#714B67] text-slate-600 transition-colors">Home</a>
+            <a href="#/services" className="hover:text-[#714B67] text-slate-600 transition-colors">Services</a>
+            <a href="#/work" className="hover:text-[#714B67] text-slate-600 transition-colors">Portfolio</a>
+            <a href="#/contact" className="hover:text-[#714B67] text-slate-600 transition-colors">Contact</a>
             <button
               onClick={scrollToTop}
               className="w-11 h-11 flex items-center justify-center rounded-full bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-sm transition-colors cursor-pointer"

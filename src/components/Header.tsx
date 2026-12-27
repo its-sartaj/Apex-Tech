@@ -1,13 +1,15 @@
 import { useState, useEffect } from 'react';
 import { Phone, Mail, Menu, X, ArrowRight, MessageSquare } from 'lucide-react';
 import { COMPANY_DETAILS } from '../data';
+import { PageRoute, NAV_ITEMS, getRouteHref } from '../router';
 import Logo from './Logo';
 
 interface HeaderProps {
+  currentRoute: PageRoute;
   onOpenConsultation: () => void;
 }
 
-export default function Header({ onOpenConsultation }: HeaderProps) {
+export default function Header({ currentRoute, onOpenConsultation }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -32,34 +34,46 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <a
-            href="#"
+            href={getRouteHref('/')}
             id="brand-logo"
-            className="focus:outline-none inline-flex items-center"
+            className="focus:outline-none inline-flex items-center shrink-0"
           >
             <Logo size="md" />
           </a>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-7 text-[15px] font-semibold text-slate-700">
-            {['Services', 'Process', 'Work', 'Reviews', 'FAQ', 'Contact'].map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase() === 'reviews' ? 'testimonials' : item.toLowerCase()}`}
-                className="hover:text-[#714B67] hover:-translate-y-0.5 transition-all py-1 relative group"
-              >
-                <span>{item}</span>
-                <span className="absolute bottom-0 left-0 w-0 h-[2px] bg-[#714B67] transition-all group-hover:w-full" />
-              </a>
-            ))}
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-5 lg:gap-6 text-[14px] xl:text-[15px] font-semibold text-slate-700">
+            {NAV_ITEMS.map((item) => {
+              const isActive = currentRoute === item.route;
+              return (
+                <a
+                  key={item.route}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`whitespace-nowrap transition-all py-1 relative group ${
+                    isActive
+                      ? 'text-[#714B67]'
+                      : 'hover:text-[#714B67] hover:-translate-y-0.5'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  <span
+                    className={`absolute bottom-0 left-0 h-[2px] bg-[#714B67] transition-all ${
+                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                    }`}
+                  />
+                </a>
+              );
+            })}
           </nav>
 
           {/* Right Action buttons */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             {/* Direct Phone link */}
             <a
               id="header-phone-btn"
               href={`tel:${COMPANY_DETAILS.phoneTel}`}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all hover:scale-[1.03] active:scale-[0.97] border border-slate-200"
+              className="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all hover:scale-[1.03] active:scale-[0.97] border border-slate-200 whitespace-nowrap"
               title="Direct Call to Apex Tech"
             >
               <Phone className="w-3.5 h-3.5 text-[#017E84]" />
@@ -70,7 +84,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             <a
               id="header-email-btn"
               href={`mailto:${COMPANY_DETAILS.email}`}
-              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all hover:scale-[1.03] active:scale-[0.97] border border-slate-200"
+              className="hidden xl:inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-bold bg-slate-50 hover:bg-slate-100 text-slate-800 transition-all hover:scale-[1.03] active:scale-[0.97] border border-slate-200 whitespace-nowrap"
               title="Send email to Apex Tech"
             >
               <Mail className="w-3.5 h-3.5 text-[#017E84]" />
@@ -81,7 +95,7 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             <button
               id="header-start-project-btn"
               onClick={() => onOpenConsultation()}
-              className="inline-flex items-center gap-2 bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold px-4 py-2.5 rounded-full transition-all hover:scale-[1.03] active:scale-[0.97] shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#714B67] hover:bg-[#885B7C] text-white text-xs font-bold px-4 py-2.5 rounded-full transition-all hover:scale-[1.03] active:scale-[0.97] shadow-[0_2px_10px_rgba(113,75,103,0.3)] cursor-pointer whitespace-nowrap"
             >
               <span>Start a project</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -123,24 +137,25 @@ export default function Header({ onOpenConsultation }: HeaderProps) {
             <Logo size="sm" />
           </div>
 
-          <div className="flex flex-col space-y-3 font-semibold text-slate-700 text-base">
-            {[
-              { label: 'Services', href: '#services' },
-              { label: 'Process', href: '#process' },
-              { label: 'Work', href: '#work' },
-              { label: 'Reviews', href: '#testimonials' },
-              { label: 'FAQ', href: '#faq' },
-              { label: 'Contact', href: '#contact' },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 hover:text-[#714B67] transition-colors"
-              >
-                {item.label}
-              </a>
-            ))}
+          <div className="flex flex-col space-y-2 font-semibold text-slate-700 text-base">
+            {NAV_ITEMS.map((item) => {
+              const isActive = currentRoute === item.route;
+              return (
+                <a
+                  key={item.route}
+                  href={item.href}
+                  aria-current={isActive ? 'page' : undefined}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`py-2 px-3 rounded-xl transition-colors ${
+                    isActive
+                      ? 'bg-[#714B67]/10 text-[#714B67] font-bold'
+                      : 'hover:text-[#714B67] hover:bg-slate-50'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </div>
 
           <div className="pt-3 border-t border-slate-100 space-y-2.5">

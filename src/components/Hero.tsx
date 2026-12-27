@@ -91,14 +91,14 @@ export default function Hero({ onOpenConsultation }: HeroProps) {
               </button>
 
               <a
-                href="#work"
+                href="#/work"
                 className="inline-flex items-center gap-2 px-6 py-4 rounded-full bg-white border border-slate-200 hover:border-[#714B67] text-slate-800 hover:text-[#714B67] text-base font-semibold transition-all shadow-sm hover:scale-[1.02] active:scale-[0.98]"
               >
                 <span>Explore Featured Work</span>
               </a>
 
               <a
-                href="#services"
+                href="#/services"
                 className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-slate-600 hover:text-[#714B67] hover:translate-x-1 transition-all"
               >
                 <span>Our capabilities</span>
